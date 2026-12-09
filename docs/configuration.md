@@ -5,7 +5,7 @@ Add to your `epack.yaml`:
 ```yaml
 collectors:
   sentry:
-    source: locktivity/epack-collector-sentry@v1
+    source: locktivity/epack-collector-sentry@^0.3
     config:
       organization: acme-corp
     secrets:

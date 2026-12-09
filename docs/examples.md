@@ -3,7 +3,7 @@
 ```yaml
 collectors:
   sentry:
-    source: locktivity/epack-collector-sentry@v1
+    source: locktivity/epack-collector-sentry@^0.3
     config:
       organization: acme-corp
     secrets:
@@ -15,7 +15,7 @@ collectors:
 ```yaml
 collectors:
   sentry:
-    source: locktivity/epack-collector-sentry@v1
+    source: locktivity/epack-collector-sentry@^0.3
     config:
       organization: acme-corp
       projects:
@@ -32,7 +32,7 @@ collectors:
 ```yaml
 collectors:
   sentry:
-    source: locktivity/epack-collector-sentry@v1
+    source: locktivity/epack-collector-sentry@^0.3
     config:
       organization: acme-corp
       level: audit
@@ -45,7 +45,7 @@ collectors:
 ```yaml
 collectors:
   sentry:
-    source: locktivity/epack-collector-sentry@v1
+    source: locktivity/epack-collector-sentry@^0.3
     config:
       organization: my-org
       sentry_url: https://sentry.internal.company.com
