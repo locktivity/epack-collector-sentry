@@ -23,6 +23,7 @@ func Spec(version, commit string) componentsdk.CollectorSpec {
 		Schemas:     map[string][]byte{artifactPath: schema.Monitoring},
 		Methods:     schema.Methods(),
 		TraceMap:    schema.TraceMap,
+		Levels:      schema.Levels,
 		Writes:      []string{accessPostureSchema},
 	}
 }

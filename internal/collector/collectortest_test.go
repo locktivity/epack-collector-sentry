@@ -16,6 +16,44 @@ import (
 	"github.com/locktivity/epack/componentsdk/collectortest"
 )
 
+const kitWaiverExpires = "2027-12-10"
+
+const (
+	docsMembers      = "https://docs.sentry.io/api/organizations/list-an-organizations-members/"
+	docsMonitors     = "https://docs.sentry.io/api/crons/retrieve-monitors-for-an-organization/"
+	docsDetectors    = "https://docs.sentry.io/api/monitors/fetch-an-organizations-monitors/"
+	docsWorkflows    = "https://docs.sentry.io/api/alerts/fetch-an-organizations-alerts/"
+	docsTeams        = "https://docs.sentry.io/api/teams/list-an-organizations-teams/"
+	docsIntegrations = "https://docs.sentry.io/api/integrations/list-an-organizations-available-integrations/"
+	docsApps         = "https://docs.sentry.io/api/integration/list-an-organizations-integration-platform-installations/"
+)
+
+// kitOmissions are the fields Sentry leaves out, or sends as null, to mean
+// a value.
+var kitOmissions = []collectortest.Omission{
+	{Operation: "sentry.members.list", Field: "/*/user/lastActive", Reason: "Sentry sends a null lastActive for an account that has never been active, which the collector counts as inactive: " + docsMembers},
+	{Operation: "sentry.monitors.list", Field: "/*/environments/*/activeIncident", Reason: "Sentry sends a null activeIncident for an environment with no open incident: " + docsMonitors},
+}
+
+// kitPopulations are the lists Sentry answers in full, so an empty one
+// means there are none.
+var kitPopulations = []collectortest.Population{
+	{Operation: "sentry.monitors.list", List: "/", Reason: "Sentry lists every cron monitor in the selected projects, so an empty list is an organization with none: " + docsMonitors},
+	{Operation: "sentry.monitors.list", List: "/*/alertRule/targets", Reason: "A monitor's alert rule lists every target it notifies, so an empty list notifies no one: " + docsMonitors},
+	{Operation: "sentry.monitors.list", List: "/*/environments", Reason: "Sentry lists each environment a monitor has checked in from, so a monitor with no check-ins has none and no open incidents: " + docsMonitors},
+	{Operation: "sentry.detectors.list", List: "/", Reason: "Sentry lists every monitor in the selected projects, so an empty list is an organization with no alert rules: " + docsDetectors},
+	{Operation: "sentry.detectors.list", List: "/*/workflowIds", Reason: "A monitor lists every alert connected to it, so an empty list is a monitor that triggers none: " + docsDetectors},
+	{Operation: "sentry.workflows.list", List: "/", Reason: "Sentry lists every alert in the organization, so an empty list is an organization with none: " + docsWorkflows},
+	{Operation: "sentry.workflows.list", List: "/*/actionFilters", Reason: "An alert lists every action filter it has, so an empty list is an alert that takes no filtered actions: " + docsWorkflows},
+	{Operation: "sentry.workflows.list", List: "/*/actionFilters/*/actions", Reason: "An action filter lists every action it takes, so an empty list takes none: " + docsWorkflows},
+	{Operation: "sentry.workflows.list", List: "/*/triggers/actions", Reason: "An alert's triggers list every action they take, so an empty list takes none: " + docsWorkflows},
+	{Operation: "sentry.members.list", List: "/", Reason: "Sentry lists every member of the organization, joined or invited: " + docsMembers},
+	{Operation: "sentry.teams.list", List: "/", Reason: "Sentry lists every team in the organization, so an empty list is an organization with none: " + docsTeams},
+	{Operation: "sentry.teams.list", List: "/*/projects", Reason: "A team lists every project it is assigned to, so an empty list is a team with none: " + docsTeams},
+	{Operation: "sentry.integrations.list", List: "/", Reason: "Sentry lists every integration installed in the organization, so an empty list is an organization with none: " + docsIntegrations},
+	{Operation: "sentry.sentry_app_installations.list", List: "/", Reason: "Sentry lists every app installed in the organization, so an empty list is an organization with none: " + docsApps},
+}
+
 var kitOperations = []string{
 	"sentry.organization.get",
 	"sentry.monitors.list",
@@ -330,8 +368,13 @@ func TestCollectorKit(t *testing.T) {
 			Meaning:       "organization not found",
 			ExpectFailure: componentsdk.CodeConfigInvalid,
 		}},
-		Ignore:     map[string][]string{artifactPath: {"/diagnostics"}},
-		Operations: kitOperations,
+		Waivers: []collectortest.Waiver{
+			{Check: collectortest.WaiveIgnore, Subject: artifactPath + " /diagnostics", Reason: "The diagnostics repeat the run's gaps in text, so a fault changes them as it should.", Expires: kitWaiverExpires},
+			{Check: collectortest.WaiveRecording, Subject: "sentry", Reason: "The suite builds Sentry's answers by hand; no sandbox recording is replayed yet.", Expires: kitWaiverExpires},
+		},
+		Omissions:   kitOmissions,
+		Populations: kitPopulations,
+		Operations:  kitOperations,
 	})
 }
 
@@ -471,9 +514,9 @@ func TestRunSkipsRollupsOverCappedInventories(t *testing.T) {
 	monitors, detectors, members, teams := make([]string, n), make([]string, n), make([]string, n), make([]string, n)
 	for i := range n {
 		monitors[i] = fmt.Sprintf(`{"id":"m%d","name":"m%d","status":"disabled","type":"cron_job","isMuted":true,"config":{"schedule_type":"crontab","schedule":"0 2 * * *"},"project":{"id":"11","slug":"billing"},"environments":[]}`, i, i)
-		detectors[i] = fmt.Sprintf(`{"id":"d%d","projectId":"11","name":"d%d","type":"metric_issue","enabled":true}`, i, i)
-		members[i] = fmt.Sprintf(`{"id":"%d","email":"u%d@acme.com","name":"u%d","orgRole":"member","user":{"id":"%d","isActive":true,"has2fa":true},"flags":{"sso:linked":true}}`, i, i, i, i)
-		teams[i] = fmt.Sprintf(`{"id":"t%d","slug":"t%d","name":"t%d","memberCount":1}`, i, i, i)
+		detectors[i] = fmt.Sprintf(`{"id":"d%d","projectId":"11","name":"d%d","type":"metric_issue","enabled":true,"workflowIds":[],"dataSources":[{"queryObj":{"snubaQuery":{"timeWindow":3600}}}]}`, i, i)
+		members[i] = fmt.Sprintf(`{"id":"%d","email":"u%d@acme.com","name":"u%d","orgRole":"member","pending":false,"user":{"id":"%d","isActive":true,"has2fa":true},"flags":{"sso:linked":true}}`, i, i, i, i)
+		teams[i] = fmt.Sprintf(`{"id":"t%d","slug":"t%d","name":"t%d","memberCount":1,"projects":[]}`, i, i, i)
 	}
 	list := func(items []string) string { return "[" + strings.Join(items, ",") + "]" }
 	responses := []collectortest.Response{

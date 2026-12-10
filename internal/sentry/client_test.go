@@ -46,7 +46,7 @@ func TestClient_ListMonitors_SinglePage(t *testing.T) {
 		}
 		w.WriteHeader(http.StatusOK)
 		_ = json.NewEncoder(w).Encode([]Monitor{
-			{ID: "m1", Name: "daily-sync", Status: "active"},
+			{ID: "m1", Name: "daily-sync", Status: "active", Config: MonitorConfig{Schedule: "0 * * * *"}},
 		})
 	})
 
@@ -93,14 +93,14 @@ func TestClient_ListMonitors_Pagination(t *testing.T) {
 				`<`+next+`&cursor=0:0:1>; rel="previous"; results="false"; cursor="0:0:1", `+
 					`<`+next+`&cursor=1608208573:0:0>; rel="next"; results="true"; cursor="1608208573:0:0"`)
 			w.WriteHeader(http.StatusOK)
-			_ = json.NewEncoder(w).Encode([]Monitor{{ID: "m1"}})
+			_ = json.NewEncoder(w).Encode([]Monitor{{ID: "m1", Config: MonitorConfig{Schedule: "0 * * * *"}}})
 		case 2:
 			if r.URL.Query().Get("cursor") != "1608208573:0:0" {
 				t.Errorf("cursor = %q, want %q", r.URL.Query().Get("cursor"), "1608208573:0:0")
 			}
 			w.Header().Set("Link", `<`+next+`&cursor=1608208573:100:0>; rel="next"; results="false"; cursor="1608208573:100:0"`)
 			w.WriteHeader(http.StatusOK)
-			_ = json.NewEncoder(w).Encode([]Monitor{{ID: "m2"}})
+			_ = json.NewEncoder(w).Encode([]Monitor{{ID: "m2", Config: MonitorConfig{Schedule: []any{1, "hour"}}}})
 		default:
 			t.Fatalf("unexpected call %d", n)
 		}
@@ -127,8 +127,9 @@ func TestClient_ListAlertRules_SinglePage(t *testing.T) {
 			_ = json.NewEncoder(w).Encode([]Detector{
 				{
 					ID: "d1", Name: "High Error Rate", Type: "metric_issue",
-					ProjectID: "p1", Enabled: true,
-					Config: DetectorConfig{DetectionType: "static"},
+					ProjectID: "p1", Enabled: true, WorkflowIds: []string{},
+					DataSources: []DetectorDataSource{{QueryObj: &DetectorQueryObj{SnubaQuery: &DetectorSnubaQuery{TimeWindow: 3600}}}},
+					Config:      DetectorConfig{DetectionType: "static"},
 				},
 			})
 		case strings.Contains(r.URL.Path, "/workflows/"):
@@ -167,7 +168,7 @@ func TestClient_ListMembers_SinglePage(t *testing.T) {
 		}
 		w.WriteHeader(http.StatusOK)
 		_ = json.NewEncoder(w).Encode([]Member{
-			{ID: "u1", Email: "admin@acme.com", OrgRole: "admin"},
+			{ID: "u1", Email: "admin@acme.com", OrgRole: "admin", User: &MemberUser{ID: "1", IsActive: true}},
 		})
 	})
 
@@ -187,7 +188,7 @@ func TestClient_ListTeams_SinglePage(t *testing.T) {
 		}
 		w.WriteHeader(http.StatusOK)
 		_ = json.NewEncoder(w).Encode([]Team{
-			{ID: "t1", Slug: "backend", Name: "Backend"},
+			{ID: "t1", Slug: "backend", Name: "Backend", Projects: []TeamProject{}},
 		})
 	})
 
@@ -470,6 +471,8 @@ func TestClient_NamesEachCall(t *testing.T) {
 			_, _ = w.Write([]byte(`{"id":"1","slug":"acme"}`))
 		case strings.HasSuffix(r.URL.Path, "/auth-provider/"):
 			w.WriteHeader(http.StatusNoContent)
+		case strings.HasSuffix(r.URL.Path, "/organizations/acme/members/"):
+			_, _ = w.Write([]byte(`[{"id":"1","orgRole":"member","pending":true,"flags":{"sso:linked":false},"user":null}]`))
 		default:
 			_, _ = w.Write([]byte(`[]`))
 		}
@@ -651,5 +654,51 @@ func TestClient_GetAuthProvider_Forbidden(t *testing.T) {
 	apiErr, ok := err.(*APIError)
 	if !ok || apiErr.StatusCode != http.StatusForbidden {
 		t.Errorf("err = %v, want APIError with status 403", err)
+	}
+}
+
+// A list item without a field the collector counts from fails the read, so
+// a value is never counted from a field Sentry left out.
+func TestListsFailOnAnItemWithoutAFieldTheyNeed(t *testing.T) {
+	cases := []struct {
+		name string
+		body string
+		list func(*Client) error
+	}{
+		{"a joined member with no user", `[{"id":"1","orgRole":"member","pending":false,"flags":{"sso:linked":true},"user":null}]`, func(c *Client) error {
+			_, err := c.ListMembers(context.Background())
+			return err
+		}},
+		{"a member with no SSO link flag", `[{"id":"1","orgRole":"member","pending":false,"flags":{},"user":{"id":"1","isActive":true,"has2fa":true}}]`, func(c *Client) error {
+			_, err := c.ListMembers(context.Background())
+			return err
+		}},
+		{"a monitor alert target with no identifier", `[{"id":"m1","status":"active","isMuted":false,"config":{"schedule":"0 * * * *"},"alertRule":{"targets":[{"targetType":1}]}}]`, func(c *Client) error {
+			_, err := c.ListMonitors(context.Background(), nil, nil)
+			return err
+		}},
+		{"an interval schedule with no unit", `[{"id":"m1","status":"active","isMuted":false,"config":{"schedule":[1]}}]`, func(c *Client) error {
+			_, err := c.ListMonitors(context.Background(), nil, nil)
+			return err
+		}},
+		{"a team with no member count", `[{"id":"t1","slug":"backend","projects":[]}]`, func(c *Client) error {
+			_, err := c.ListTeams(context.Background())
+			return err
+		}},
+	}
+	for _, tc := range cases {
+		_, c := testServer(t, func(w http.ResponseWriter, _ *http.Request) {
+			_, _ = w.Write([]byte(tc.body))
+		})
+		if got := componentsdk.Classify(tc.list(c)); got != componentsdk.CodeInvalidResponse {
+			t.Errorf("%s: code = %s, want invalid_response", tc.name, got)
+		}
+	}
+
+	_, c := testServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte(`[{"id":"1","orgRole":"member","pending":true,"flags":{"sso:linked":false},"user":null}]`))
+	})
+	if members, err := c.ListMembers(context.Background()); err != nil || len(members) != 1 {
+		t.Errorf("an invitation with no user: %v, %+v, want the member", err, members)
 	}
 }

@@ -5531,5 +5531,39 @@
     "internal/sentry/types.go:93": "\t\tif len(parts) == 2 {",
     "internal/sentry/types.go:94": "\t\t\to.MonitorOwner = \u0026MonitorOwner{Type: parts[0], Name: parts[1]}",
     "internal/sentry/types.go:96": "\t\t\to.MonitorOwner = \u0026MonitorOwner{Name: s}"
-  }
+  },
+  "suites": [
+    {
+      "name": "sentry",
+      "operations": [
+        "sentry.auth_provider.get",
+        "sentry.detectors.list",
+        "sentry.integrations.list",
+        "sentry.members.list",
+        "sentry.monitors.list",
+        "sentry.organization.get",
+        "sentry.projects.list",
+        "sentry.sentry_app_installations.list",
+        "sentry.teams.list",
+        "sentry.teams.members.list",
+        "sentry.workflows.list"
+      ],
+      "scenarios": 14,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "ignore",
+          "subject": "artifacts/sentry.details.json /diagnostics",
+          "reason": "The diagnostics repeat the run's gaps in text, so a fault changes them as it should.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "recording",
+          "subject": "sentry",
+          "reason": "The suite builds Sentry's answers by hand; no sandbox recording is replayed yet.",
+          "expires": "2027-12-10"
+        }
+      ]
+    }
+  ]
 }

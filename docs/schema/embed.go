@@ -14,6 +14,13 @@ import (
 //go:embed sentry.monitoring.v1.0.0.json
 var Monitoring []byte
 
+// Levels is levels.json: for each of trust, audit, and internal, the
+// question the level answers, what its output holds, and the access it adds
+// to the level below. --describe prints it in the collector's manifest.
+//
+//go:embed levels.json
+var Levels []byte
+
 // TraceMap is the map in trace-map.json. It links each field of the artifact
 // to the calls and code behind it, and `make trace-map` rewrites it.
 //

@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "The organization's SSO and SCIM settings and whether any alerts or monitors are enabled. The access posture holds the sign-in rules, presence flags, and percentages.",
+    "access": ["org:read", "alerts:read", "member:read"]
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "Adds counts and inventories of monitors, alert rules, users with their 2FA and SSO status, and teams, plus the counts behind the access posture percentages.",
+    "access": []
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "Adds open alert counts per monitor, integration IDs on alert actions, each user's team memberships, and each team's members with their roles.",
+    "access": ["team:read"]
+  }
+}

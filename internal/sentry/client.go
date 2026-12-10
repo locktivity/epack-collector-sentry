@@ -116,7 +116,7 @@ func (c *Client) ListMonitors(ctx context.Context, projects []string, environmen
 	for _, e := range environments {
 		params.Add("environment", e)
 	}
-	return list[Monitor](ctx, c, "sentry.monitors.list", fmt.Sprintf("/organizations/%s/monitors/", c.organization), params)
+	return list[Monitor](ctx, c, "sentry.monitors.list", fmt.Sprintf("/organizations/%s/monitors/", c.organization), params, checkMonitor)
 }
 
 // ListAlertRules reads detectors, the workflows that act on them, and the
@@ -146,23 +146,23 @@ func (c *Client) listDetectors(ctx context.Context, projects []string) ([]Detect
 	for _, p := range projects {
 		params.Add("project", p)
 	}
-	return list[Detector](ctx, c, "sentry.detectors.list", fmt.Sprintf("/organizations/%s/detectors/", c.organization), params)
+	return list[Detector](ctx, c, "sentry.detectors.list", fmt.Sprintf("/organizations/%s/detectors/", c.organization), params, checkDetector)
 }
 
 func (c *Client) listWorkflows(ctx context.Context) ([]Workflow, error) {
 	params := url.Values{}
 	params.Set("per_page", "100")
-	return list[Workflow](ctx, c, "sentry.workflows.list", fmt.Sprintf("/organizations/%s/workflows/", c.organization), params)
+	return list[Workflow](ctx, c, "sentry.workflows.list", fmt.Sprintf("/organizations/%s/workflows/", c.organization), params, checkWorkflow)
 }
 
 func (c *Client) listProjects(ctx context.Context) ([]Project, error) {
 	params := url.Values{}
 	params.Set("per_page", "100")
-	return list[Project](ctx, c, "sentry.projects.list", fmt.Sprintf("/organizations/%s/projects/", c.organization), params)
+	return list[Project](ctx, c, "sentry.projects.list", fmt.Sprintf("/organizations/%s/projects/", c.organization), params, nil)
 }
 
 func (c *Client) ListMembers(ctx context.Context) ([]Member, error) {
-	return list[Member](ctx, c, "sentry.members.list", fmt.Sprintf("/organizations/%s/members/", c.organization), nil)
+	return list[Member](ctx, c, "sentry.members.list", fmt.Sprintf("/organizations/%s/members/", c.organization), nil, checkMember)
 }
 
 // ListIntegrations reads the integrations installed in the organization,
@@ -171,7 +171,7 @@ func (c *Client) ListIntegrations(ctx context.Context) ([]Integration, error) {
 	params := url.Values{}
 	params.Set("includeConfig", "0")
 	params.Set("per_page", "100")
-	return list[Integration](ctx, c, "sentry.integrations.list", fmt.Sprintf("/organizations/%s/integrations/", c.organization), params)
+	return list[Integration](ctx, c, "sentry.integrations.list", fmt.Sprintf("/organizations/%s/integrations/", c.organization), params, checkIntegration)
 }
 
 // ListSentryAppInstallations reads the Sentry apps installed in the
@@ -179,7 +179,7 @@ func (c *Client) ListIntegrations(ctx context.Context) ([]Integration, error) {
 func (c *Client) ListSentryAppInstallations(ctx context.Context) ([]SentryAppInstallation, error) {
 	params := url.Values{}
 	params.Set("per_page", "100")
-	return list[SentryAppInstallation](ctx, c, "sentry.sentry_app_installations.list", fmt.Sprintf("/organizations/%s/sentry-app-installations/", c.organization), params)
+	return list[SentryAppInstallation](ctx, c, "sentry.sentry_app_installations.list", fmt.Sprintf("/organizations/%s/sentry-app-installations/", c.organization), params, checkAppInstallation)
 }
 
 // GetAuthProvider fetches the org's SSO configuration. Requires org:read.
@@ -219,29 +219,38 @@ func (c *Client) GetAuthProvider(ctx context.Context) (*AuthProvider, error) {
 func (c *Client) ListTeams(ctx context.Context) ([]Team, error) {
 	params := url.Values{}
 	params.Set("per_page", "100")
-	return list[Team](ctx, c, "sentry.teams.list", fmt.Sprintf("/organizations/%s/teams/", c.organization), params)
+	return list[Team](ctx, c, "sentry.teams.list", fmt.Sprintf("/organizations/%s/teams/", c.organization), params, checkTeam)
 }
 
 func (c *Client) ListTeamMembers(ctx context.Context, teamSlug string) ([]TeamMember, error) {
-	return list[TeamMember](ctx, c, "sentry.teams.members.list", fmt.Sprintf("/teams/%s/%s/members/", c.organization, teamSlug), nil)
+	return list[TeamMember](ctx, c, "sentry.teams.members.list", fmt.Sprintf("/teams/%s/%s/members/", c.organization, teamSlug), nil, nil)
 }
 
 // list reads every page of a list endpoint, following the next link of each
 // page. A page that is not a list fails the read, so a missing list never
-// reads as an empty one.
-func list[T any](ctx context.Context, c *Client, op, path string, params url.Values) ([]T, error) {
+// reads as an empty one, and so does an item that check finds lacking.
+func list[T any](ctx context.Context, c *Client, op, path string, params url.Values, check itemCheck) ([]T, error) {
 	all := []T{}
 	u := c.endpoint(path, params)
 	for {
-		var page *[]T
+		var page *[]json.RawMessage
 		resp, err := c.getJSON(ctx, op, u, &page)
 		if err != nil {
 			return nil, err
 		}
 		if page == nil {
-			return nil, invalidResponse(op, "has no list")
+			return nil, componentsdk.ResponseError(resp, invalidResponse(op, "has no list"))
 		}
-		all = append(all, *page...)
+		if err := checkItems(op, resp, *page, check); err != nil {
+			return nil, err
+		}
+		for _, raw := range *page {
+			var item T
+			if err := json.Unmarshal(raw, &item); err != nil {
+				return nil, componentsdk.ResponseError(resp, fmt.Errorf("decoding response: %w", err))
+			}
+			all = append(all, item)
+		}
 
 		next, ok := nextPage(resp)
 		if !ok {
