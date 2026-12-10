@@ -11,63 +11,81 @@
       "type": "string",
       "const": "1.0.0",
       "x-epack-label": "Schema version",
-      "x-epack-summary": "Identifies the output format version."
+      "x-epack-summary": "Identifies the output format version.",
+      "x-epack-kind": "identifier",
+      "x-epack-topic": "context"
     },
     "collected_at": {
       "type": "string",
       "format": "date-time",
       "x-epack-label": "Collected at",
-      "x-epack-summary": "When the collection ran."
+      "x-epack-summary": "When the collection ran.",
+      "x-epack-kind": "date",
+      "x-epack-topic": "context"
     },
     "collected_at_level": {
       "type": "string",
       "enum": ["trust", "audit", "internal"],
       "x-epack-label": "Collection level",
-      "x-epack-summary": "The level of detail the run collected, which is trust, audit, or internal."
+      "x-epack-summary": "The level of detail the run collected, which is trust, audit, or internal.",
+      "x-epack-kind": "enum",
+      "x-epack-topic": "context"
     },
     "organization": {
       "type": "string",
       "x-epack-label": "Organization",
-      "x-epack-summary": "The Sentry organization slug this collection covers."
+      "x-epack-summary": "The Sentry organization slug this collection covers.",
+      "x-epack-kind": "identifier"
     },
     "auth": {
       "$ref": "#/$defs/auth",
       "x-epack-label": "Single sign-on",
-      "x-epack-summary": "How members of the organization sign in."
+      "x-epack-summary": "How members of the organization sign in.",
+      "x-epack-topic": "identity_access"
     },
     "monitoring_summary": {
       "$ref": "#/$defs/monitoring_summary",
       "x-epack-label": "Monitoring summary",
-      "x-epack-summary": "High-level monitoring posture for the organization."
+      "x-epack-summary": "High-level monitoring posture for the organization.",
+      "x-epack-topic": "logging_monitoring"
     },
     "monitors": {
       "$ref": "#/$defs/monitor_metrics",
       "x-epack-level": "audit",
       "x-epack-label": "Monitors",
-      "x-epack-summary": "Cron monitor aggregates and inventory."
+      "x-epack-summary": "Cron monitor aggregates and inventory.",
+      "x-epack-topic": "logging_monitoring",
+      "x-epack-source": "https://docs.sentry.io/product/crons/"
     },
     "alert_rules": {
       "$ref": "#/$defs/alert_rule_metrics",
       "x-epack-level": "audit",
       "x-epack-label": "Alert rules",
-      "x-epack-summary": "Alert rule aggregates and inventory."
+      "x-epack-summary": "Alert rule aggregates and inventory.",
+      "x-epack-topic": "logging_monitoring",
+      "x-epack-source": "https://docs.sentry.io/product/alerts/"
     },
     "users": {
       "$ref": "#/$defs/user_metrics",
       "x-epack-level": "audit",
       "x-epack-label": "Users",
-      "x-epack-summary": "Organization member aggregates and inventory."
+      "x-epack-summary": "Organization member aggregates and inventory.",
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://docs.sentry.io/organization/membership/"
     },
     "teams": {
       "$ref": "#/$defs/team_metrics",
       "x-epack-level": "audit",
       "x-epack-label": "Teams",
-      "x-epack-summary": "Team aggregates and inventory."
+      "x-epack-summary": "Team aggregates and inventory.",
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://docs.sentry.io/organization/membership/#teams"
     },
     "diagnostics": {
       "$ref": "#/$defs/diagnostics",
       "x-epack-label": "Diagnostics",
-      "x-epack-summary": "Collection diagnostics including errors and warnings."
+      "x-epack-summary": "Collection diagnostics including errors and warnings.",
+      "x-epack-topic": "context"
     }
   },
   "$defs": {
@@ -81,26 +99,30 @@
           "x-epack-label": "SSO configured",
           "x-epack-summary": "Whether the organization has an SSO provider set up.",
           "x-epack-goal": true,
-          "x-epack-method": "Checks whether the organization's auth-provider endpoint lists a provider."
+          "x-epack-method": "Checks whether the organization's auth-provider endpoint lists a provider.",
+          "x-epack-kind": "status"
         },
         "sso_provider": {
           "type": "string",
           "x-epack-label": "SSO provider",
-          "x-epack-summary": "The SSO provider the organization uses, such as okta or google."
+          "x-epack-summary": "The SSO provider the organization uses, such as okta or google.",
+          "x-epack-kind": "identifier"
         },
         "sso_required": {
           "type": ["boolean", "null"],
           "x-epack-label": "SSO required",
           "x-epack-summary": "Whether members must sign in through the SSO provider. This is Sentry's Require SSO setting.",
           "x-epack-goal": true,
-          "x-epack-method": "Copies the auth provider's require_link, or false when the organization has no auth provider."
+          "x-epack-method": "Copies the auth provider's require_link, or false when the organization has no auth provider.",
+          "x-epack-kind": "status"
         },
         "scim_enabled": {
           "type": ["boolean", "null"],
           "x-epack-label": "SCIM provisioning",
           "x-epack-summary": "Whether members are added and removed through SCIM.",
           "x-epack-goal": true,
-          "x-epack-method": "Copies the auth provider's scim_enabled, or false when the organization has no auth provider."
+          "x-epack-method": "Copies the auth provider's scim_enabled, or false when the organization has no auth provider.",
+          "x-epack-kind": "status"
         }
       }
     },
@@ -115,22 +137,32 @@
           "x-epack-label": "Monitoring configured",
           "x-epack-summary": "Whether any cron monitors or alert rules exist in the organization.",
           "x-epack-goal": true,
-          "x-epack-method": "Checks every page of Sentry's cron monitors and detectors for a cron monitor or an alert rule. A project's default error and issue stream monitors count as alert rules only when an alert is connected to them."
+          "x-epack-method": "Checks every page of Sentry's cron monitors and detectors for a cron monitor or an alert rule. A project's default error and issue stream monitors count as alert rules only when an alert is connected to them.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-on": "Configured",
+          "x-epack-off": "Not configured"
         },
-        "total_monitoring_rules": { "type": "integer", "x-epack-level": "audit", "x-epack-label": "Total monitoring rules", "x-epack-summary": "Combined count of cron monitors and alert rules." },
+        "total_monitoring_rules": { "type": "integer", "x-epack-level": "audit", "x-epack-label": "Total monitoring rules", "x-epack-summary": "Combined count of cron monitors and alert rules.", "x-epack-kind": "count", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/alerts/" },
         "cron_monitors": {
           "type": "integer",
           "x-epack-level": "audit",
           "x-epack-rollup": { "rows": "/monitors/inventory", "as": "count", "truncated": "/monitors/inventory_truncated" },
           "x-epack-label": "Cron monitors",
-          "x-epack-summary": "Count of cron monitors configured."
+          "x-epack-summary": "Count of cron monitors configured.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/crons/"
         },
         "alert_rules": {
           "type": "integer",
           "x-epack-level": "audit",
           "x-epack-rollup": { "rows": "/alert_rules/inventory", "as": "count", "truncated": "/alert_rules/inventory_truncated" },
           "x-epack-label": "Alert rules",
-          "x-epack-summary": "Count of alert rules configured."
+          "x-epack-summary": "Count of alert rules configured.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/alerts/"
         },
         "with_actions_pct": {
           "type": ["integer", "null"],
@@ -138,7 +170,10 @@
           "x-epack-denominator": "total_monitoring_rules",
           "x-epack-label": "Rules with actions",
           "x-epack-summary": "Percent of all monitoring rules with at least one notification action.",
-          "x-epack-rounding": "floor"
+          "x-epack-rounding": "floor",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/alerts/"
         }
       }
     },
@@ -151,40 +186,54 @@
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Total monitors",
-          "x-epack-summary": "Total cron monitors configured in the org."
+          "x-epack-summary": "Total cron monitors configured in the org.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/crons/"
         },
-        "active_count": { "type": "integer", "x-epack-label": "Active monitors", "x-epack-summary": "Monitors currently active." },
+        "active_count": { "type": "integer", "x-epack-label": "Active monitors", "x-epack-summary": "Monitors currently active.", "x-epack-kind": "count", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/crons/" },
         "disabled_count": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "where": "/status", "equals": "disabled", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Disabled monitors",
-          "x-epack-summary": "Monitors that have been disabled."
+          "x-epack-summary": "Monitors that have been disabled.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/crons/"
         },
         "muted_count": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "where": "/is_muted", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Muted monitors",
-          "x-epack-summary": "Monitors silenced from creating incidents."
+          "x-epack-summary": "Monitors silenced from creating incidents.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/crons/"
         },
-        "with_alert_targets_count": { "type": "integer", "x-epack-label": "Monitors with targets", "x-epack-summary": "Monitors with at least one notification target configured." },
-        "with_alert_targets_pct": { "type": ["integer", "null"], "x-epack-denominator": "denominator_monitors", "x-epack-label": "Monitor target coverage", "x-epack-summary": "Percent of monitors with notification targets.", "x-epack-numerator": "with_alert_targets_count", "x-epack-rounding": "floor" },
+        "with_alert_targets_count": { "type": "integer", "x-epack-label": "Monitors with targets", "x-epack-summary": "Monitors with at least one notification target configured.", "x-epack-kind": "count", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/crons/" },
+        "with_alert_targets_pct": { "type": ["integer", "null"], "x-epack-denominator": "denominator_monitors", "x-epack-label": "Monitor target coverage", "x-epack-summary": "Percent of monitors with notification targets.", "x-epack-numerator": "with_alert_targets_count", "x-epack-rounding": "floor", "x-epack-kind": "percent", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/crons/" },
         "denominator_monitors": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Monitors counted",
-          "x-epack-summary": "Number of monitors the target coverage percentage is taken over."
+          "x-epack-summary": "Number of monitors the target coverage percentage is taken over.",
+          "x-epack-kind": "count",
+          "x-epack-empty": "No monitors counted"
         },
         "inventory": {
           "type": "array",
           "items": { "$ref": "#/$defs/monitor_inventory" },
           "x-epack-label": "Monitor inventory",
-          "x-epack-summary": "Per-monitor detail rows."
+          "x-epack-summary": "Per-monitor detail rows.",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/crons/"
         },
         "inventory_truncated": {
           "type": "boolean",
           "description": "Present and true when inventory holds only the first 10,000 monitors. The counts cover every monitor.",
           "x-epack-label": "Monitor list cut short",
-          "x-epack-summary": "True when the inventory holds only the first 10,000 monitors. The counts cover every monitor."
+          "x-epack-summary": "True when the inventory holds only the first 10,000 monitors. The counts cover every monitor.",
+          "x-epack-kind": "status"
         }
       }
     },
@@ -193,22 +242,23 @@
       "required": ["id", "name", "type", "status", "is_muted", "schedule_type", "schedule", "project", "connected_workflows", "environments"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "x-epack-label": "ID" },
-        "name": { "type": "string", "x-epack-label": "Name", "x-epack-summary": "Monitor name." },
-        "type": { "type": "string", "x-epack-label": "Type", "x-epack-summary": "Monitor type." },
-        "status": { "type": "string", "x-epack-label": "Status", "x-epack-summary": "Monitor status, such as active or disabled." },
-        "is_muted": { "type": "boolean", "x-epack-label": "Muted", "x-epack-summary": "Whether the monitor is muted.", "x-epack-goal": false },
-        "schedule_type": { "type": "string", "x-epack-label": "Schedule type" },
+        "id": { "type": "string", "x-epack-label": "ID", "x-epack-kind": "identifier" },
+        "name": { "type": "string", "x-epack-label": "Name", "x-epack-summary": "Monitor name.", "x-epack-kind": "identifier", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/crons/" },
+        "type": { "type": "string", "x-epack-label": "Type", "x-epack-summary": "Monitor type.", "x-epack-kind": "enum", "x-epack-topic": "context", "x-epack-source": "https://docs.sentry.io/product/crons/" },
+        "status": { "type": "string", "x-epack-label": "Status", "x-epack-summary": "Monitor status, such as active or disabled.", "x-epack-kind": "enum", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/crons/" },
+        "is_muted": { "type": "boolean", "x-epack-label": "Muted", "x-epack-summary": "Whether the monitor is muted.", "x-epack-goal": false, "x-epack-kind": "status" },
+        "schedule_type": { "type": "string", "x-epack-label": "Schedule type", "x-epack-kind": "identifier" },
         "schedule": {
           "description": "A crontab expression, or for an interval schedule a number and a unit, such as [7, \"day\"].",
           "x-epack-label": "Schedule",
           "prefixItems": [
-            { "x-epack-label": "Interval", "x-epack-summary": "Number of units between the monitor's expected check-ins." },
+            { "x-epack-label": "Interval", "x-epack-summary": "Number of units between the monitor's expected check-ins.", "x-epack-kind": "count", "x-epack-topic": "context" },
             { "x-epack-label": "Interval unit" }
-          ]
+          ],
+          "x-epack-summary": "A crontab expression, or for an interval schedule a number and a unit, such as [7, \"day\"]."
         },
-        "project": { "type": "string", "x-epack-label": "Project", "x-epack-summary": "Project this monitor belongs to." },
-        "owner": { "type": "string", "x-epack-label": "Owner" },
+        "project": { "type": "string", "x-epack-label": "Project", "x-epack-summary": "Project this monitor belongs to.", "x-epack-kind": "identifier", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/crons/" },
+        "owner": { "type": "string", "x-epack-label": "Owner", "x-epack-kind": "identifier" },
         "connected_workflows": {
           "type": "array",
           "items": {
@@ -216,8 +266,8 @@
             "required": ["target_type", "target_identifier"],
             "additionalProperties": false,
             "properties": {
-              "target_type": { "type": "string", "x-epack-label": "Target type" },
-              "target_identifier": { "type": "integer", "x-epack-label": "Target ID", "x-epack-summary": "Sentry's ID for the user or team that gets the monitor's alerts." }
+              "target_type": { "type": "string", "x-epack-label": "Target type", "x-epack-kind": "identifier" },
+              "target_identifier": { "type": "integer", "x-epack-label": "Target ID", "x-epack-summary": "Sentry's ID for the user or team that gets the monitor's alerts.", "x-epack-kind": "identifier" }
             }
           },
           "x-epack-label": "Alert targets"
@@ -227,15 +277,15 @@
           "required": ["environment", "status"],
           "additionalProperties": false,
           "properties": {
-            "environment": { "type": "string", "x-epack-label": "Environment" },
-            "status": { "type": "string", "x-epack-label": "Check-in status" },
-            "last_check_in": { "type": ["string", "null"], "format": "date-time", "x-epack-label": "Last check-in" },
-            "next_check_in": { "type": ["string", "null"], "format": "date-time", "x-epack-label": "Next check-in" },
+            "environment": { "type": "string", "x-epack-label": "Environment", "x-epack-kind": "identifier" },
+            "status": { "type": "string", "x-epack-label": "Check-in status", "x-epack-kind": "identifier" },
+            "last_check_in": { "type": ["string", "null"], "format": "date-time", "x-epack-label": "Last check-in", "x-epack-kind": "date" },
+            "next_check_in": { "type": ["string", "null"], "format": "date-time", "x-epack-label": "Next check-in", "x-epack-kind": "date" },
             "active_incident": {
               "type": ["object", "null"],
               "properties": {
-                "starting_timestamp": { "type": "string", "format": "date-time", "x-epack-label": "Incident started" },
-                "resolving_timestamp": { "type": ["string", "null"], "format": "date-time", "x-epack-label": "Incident resolved" }
+                "starting_timestamp": { "type": "string", "format": "date-time", "x-epack-label": "Incident started", "x-epack-kind": "date" },
+                "resolving_timestamp": { "type": ["string", "null"], "format": "date-time", "x-epack-label": "Incident resolved", "x-epack-kind": "date" }
               },
               "x-epack-label": "Active incident"
             }
@@ -247,7 +297,7 @@
           "items": { "type": "string" },
           "x-epack-label": "Environments"
         },
-        "open_alert_count": { "type": "integer", "x-epack-level": "internal", "x-epack-label": "Open incidents", "x-epack-summary": "Environments of the monitor with an incident that has not been resolved.", "x-epack-goal": "lower" }
+        "open_alert_count": { "type": "integer", "x-epack-level": "internal", "x-epack-label": "Open incidents", "x-epack-summary": "Environments of the monitor with an incident that has not been resolved.", "x-epack-goal": "zero", "x-epack-kind": "count" }
       }
     },
     "alert_rule_metrics": {
@@ -259,39 +309,53 @@
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Total alert rules",
-          "x-epack-summary": "Total alert rules in the org. A project's default error and issue stream monitors count only when an alert is connected to them."
+          "x-epack-summary": "Total alert rules in the org. A project's default error and issue stream monitors count only when an alert is connected to them.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/alerts/"
         },
         "metric_alert_count": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "where": "/type", "equals": "metric", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Metric alerts",
-          "x-epack-summary": "Metric (threshold-based) alert rules."
+          "x-epack-summary": "Metric (threshold-based) alert rules.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/alerts/"
         },
         "issue_alert_count": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "where": "/type", "equals": "issue", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Issue alerts",
-          "x-epack-summary": "Issue (event-driven) alert rules. Each one is a project's default error or issue stream monitor with an alert connected to it."
+          "x-epack-summary": "Issue (event-driven) alert rules. Each one is a project's default error or issue stream monitor with an alert connected to it.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/alerts/"
         },
-        "with_actions_count": { "type": "integer", "x-epack-label": "With actions", "x-epack-summary": "Alert rules with at least one notification action." },
-        "with_actions_pct": { "type": ["integer", "null"], "x-epack-denominator": "denominator_alert_rules", "x-epack-label": "Action coverage", "x-epack-summary": "Percent of alert rules with actions.", "x-epack-numerator": "with_actions_count", "x-epack-rounding": "floor" },
+        "with_actions_count": { "type": "integer", "x-epack-label": "With actions", "x-epack-summary": "Alert rules with at least one notification action.", "x-epack-kind": "count", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/alerts/" },
+        "with_actions_pct": { "type": ["integer", "null"], "x-epack-denominator": "denominator_alert_rules", "x-epack-label": "Action coverage", "x-epack-summary": "Percent of alert rules with actions.", "x-epack-numerator": "with_actions_count", "x-epack-rounding": "floor", "x-epack-kind": "percent", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/alerts/" },
         "denominator_alert_rules": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Alert rules counted",
-          "x-epack-summary": "Number of alert rules the action coverage percentage is taken over."
+          "x-epack-summary": "Number of alert rules the action coverage percentage is taken over.",
+          "x-epack-kind": "count",
+          "x-epack-empty": "No alert rules counted"
         },
         "inventory": {
           "type": "array",
           "items": { "$ref": "#/$defs/alert_rule_inventory" },
           "x-epack-label": "Alert rule inventory",
-          "x-epack-summary": "Per-rule detail rows."
+          "x-epack-summary": "Per-rule detail rows.",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://docs.sentry.io/product/alerts/"
         },
         "inventory_truncated": {
           "type": "boolean",
           "description": "Present and true when inventory holds only the first 10,000 alert rules. The counts cover every alert rule.",
           "x-epack-label": "Alert rule list cut short",
-          "x-epack-summary": "True when the inventory holds only the first 10,000 alert rules. The counts cover every alert rule."
+          "x-epack-summary": "True when the inventory holds only the first 10,000 alert rules. The counts cover every alert rule.",
+          "x-epack-kind": "status"
         }
       }
     },
@@ -300,17 +364,17 @@
       "required": ["id", "name", "type", "status"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "x-epack-label": "ID" },
-        "name": { "type": "string", "x-epack-label": "Name", "x-epack-summary": "Alert rule name." },
-        "type": { "type": "string", "x-epack-label": "Type", "x-epack-summary": "Whether the rule is a metric alert or an issue alert." },
-        "status": { "x-epack-label": "Status", "x-epack-summary": "Alert rule status." },
-        "aggregate": { "type": "string", "x-epack-label": "Aggregate" },
-        "time_window_minutes": { "type": "number", "x-epack-label": "Time window", "x-epack-summary": "Length of the window the metric alert's aggregate covers." },
-        "threshold_type": { "type": "string", "x-epack-label": "Threshold direction" },
-        "detection_type": { "type": "string", "x-epack-label": "Detection type" },
-        "project": { "type": "string", "x-epack-label": "Project", "x-epack-summary": "Project this alert rule belongs to." },
-        "environment": { "type": "string", "x-epack-label": "Environment" },
-        "owner": { "type": "string", "x-epack-label": "Owner" },
+        "id": { "type": "string", "x-epack-label": "ID", "x-epack-kind": "identifier" },
+        "name": { "type": "string", "x-epack-label": "Name", "x-epack-summary": "Alert rule name.", "x-epack-kind": "identifier", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/alerts/" },
+        "type": { "type": "string", "x-epack-label": "Type", "x-epack-summary": "Whether the rule is a metric alert or an issue alert.", "x-epack-kind": "enum", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/alerts/" },
+        "status": { "x-epack-label": "Status", "x-epack-summary": "Alert rule status.", "x-epack-kind": "enum", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/alerts/" },
+        "aggregate": { "type": "string", "x-epack-label": "Aggregate", "x-epack-kind": "identifier" },
+        "time_window_minutes": { "type": "number", "x-epack-label": "Time window", "x-epack-summary": "Length of the window the metric alert's aggregate covers.", "x-epack-kind": "count" },
+        "threshold_type": { "type": "string", "x-epack-label": "Threshold direction", "x-epack-kind": "identifier" },
+        "detection_type": { "type": "string", "x-epack-label": "Detection type", "x-epack-kind": "identifier" },
+        "project": { "type": "string", "x-epack-label": "Project", "x-epack-summary": "Project this alert rule belongs to.", "x-epack-kind": "identifier", "x-epack-topic": "logging_monitoring", "x-epack-source": "https://docs.sentry.io/product/alerts/" },
+        "environment": { "type": "string", "x-epack-label": "Environment", "x-epack-kind": "identifier" },
+        "owner": { "type": "string", "x-epack-label": "Owner", "x-epack-kind": "identifier" },
         "triggers": {
           "type": "array",
           "items": {
@@ -318,8 +382,8 @@
             "required": ["label", "actions"],
             "additionalProperties": false,
             "properties": {
-              "label": { "type": "string", "x-epack-label": "Trigger name" },
-              "alert_threshold": { "type": "number", "x-epack-label": "Alert threshold", "x-epack-summary": "Metric value that sets off the trigger." },
+              "label": { "type": "string", "x-epack-label": "Trigger name", "x-epack-kind": "identifier" },
+              "alert_threshold": { "type": "number", "x-epack-label": "Alert threshold", "x-epack-summary": "Metric value that sets off the trigger.", "x-epack-kind": "count" },
               "actions": {
                 "type": "array",
                 "items": {
@@ -327,9 +391,9 @@
                   "required": ["type", "target_type"],
                   "additionalProperties": false,
                   "properties": {
-                    "type": { "type": "string", "x-epack-label": "Action type" },
-                    "target_type": { "type": "string", "x-epack-label": "Target type" },
-                    "integration_id": { "type": "string", "x-epack-level": "internal", "x-epack-label": "Integration ID" }
+                    "type": { "type": "string", "x-epack-label": "Action type", "x-epack-kind": "identifier" },
+                    "target_type": { "type": "string", "x-epack-label": "Target type", "x-epack-kind": "identifier" },
+                    "integration_id": { "type": "string", "x-epack-level": "internal", "x-epack-label": "Integration ID", "x-epack-kind": "identifier" }
                   }
                 },
                 "x-epack-label": "Actions"
@@ -338,7 +402,7 @@
           },
           "x-epack-label": "Triggers"
         },
-        "date_created": { "type": "string", "x-epack-label": "Created" }
+        "date_created": { "type": "string", "x-epack-label": "Created", "x-epack-kind": "identifier" }
       }
     },
     "user_metrics": {
@@ -350,15 +414,21 @@
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Total members",
-          "x-epack-summary": "Members in the organization, including pending invitations."
+          "x-epack-summary": "Members in the organization, including pending invitations.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/organization/membership/"
         },
-        "active_count": { "type": "integer", "x-epack-label": "Active members", "x-epack-summary": "Active, non-pending members." },
-        "pending_count": { "type": "integer", "x-epack-label": "Pending invitations", "x-epack-summary": "Pending invitations." },
+        "active_count": { "type": "integer", "x-epack-label": "Active members", "x-epack-summary": "Active, non-pending members.", "x-epack-kind": "count", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/" },
+        "pending_count": { "type": "integer", "x-epack-label": "Pending invitations", "x-epack-summary": "Pending invitations.", "x-epack-kind": "count", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/" },
         "has_2fa_count": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "where": "/has_2fa", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "2FA enabled",
-          "x-epack-summary": "Members with two-factor authentication enabled."
+          "x-epack-summary": "Members with two-factor authentication enabled.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/account/auth/#two-factor-authentication"
         },
         "has_2fa_pct": {
           "type": ["integer", "null"],
@@ -367,13 +437,19 @@
           "x-epack-label": "2FA coverage",
           "x-epack-summary": "Percent of members with 2FA enabled. Pending invitations are counted as members.",
           "x-epack-numerator": "has_2fa_count",
-          "x-epack-rounding": "floor"
+          "x-epack-rounding": "floor",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/account/auth/#two-factor-authentication"
         },
         "sso_linked_count": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "where": "/sso_linked", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "SSO linked",
-          "x-epack-summary": "Members with SSO linked."
+          "x-epack-summary": "Members with SSO linked.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/organization/membership/"
         },
         "sso_linked_pct": {
           "type": ["integer", "null"],
@@ -382,25 +458,33 @@
           "x-epack-label": "SSO coverage",
           "x-epack-summary": "Percent of members with SSO linked. Pending invitations are counted as members.",
           "x-epack-numerator": "sso_linked_count",
-          "x-epack-rounding": "floor"
+          "x-epack-rounding": "floor",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/organization/membership/"
         },
         "denominator_active_users": {
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Members counted",
-          "x-epack-summary": "Number of members the 2FA and SSO percentages are taken over. Pending invitations are included."
+          "x-epack-summary": "Number of members the 2FA and SSO percentages are taken over. Pending invitations are included.",
+          "x-epack-kind": "count",
+          "x-epack-empty": "No members counted"
         },
         "inventory": {
           "type": "array",
           "items": { "$ref": "#/$defs/user_inventory" },
           "x-epack-label": "Member inventory",
-          "x-epack-summary": "Per-member detail rows."
+          "x-epack-summary": "Per-member detail rows.",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/organization/membership/"
         },
         "inventory_truncated": {
           "type": "boolean",
           "description": "Present and true when inventory holds only the first 10,000 members. The counts cover every member.",
           "x-epack-label": "Member list cut short",
-          "x-epack-summary": "True when the inventory holds only the first 10,000 members. The counts cover every member."
+          "x-epack-summary": "True when the inventory holds only the first 10,000 members. The counts cover every member.",
+          "x-epack-kind": "status"
         }
       }
     },
@@ -409,15 +493,15 @@
       "required": ["id", "email", "name", "org_role", "has_2fa", "sso_linked", "is_active"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "x-epack-label": "ID" },
-        "email": { "type": "string", "x-epack-label": "Email", "x-epack-summary": "Member email address." },
-        "name": { "type": "string", "x-epack-label": "Name" },
-        "org_role": { "type": "string", "x-epack-label": "Org role", "x-epack-summary": "Organization-level role." },
-        "has_2fa": { "type": "boolean", "x-epack-label": "2FA", "x-epack-summary": "Whether two-factor authentication is enabled.", "x-epack-goal": true },
-        "sso_linked": { "type": "boolean", "x-epack-label": "SSO", "x-epack-summary": "Whether SSO is linked.", "x-epack-goal": true },
-        "is_active": { "type": "boolean", "x-epack-label": "Active", "x-epack-summary": "Whether the member's Sentry account is active." },
-        "date_created": { "type": "string", "x-epack-label": "Joined" },
-        "last_active": { "type": "string", "x-epack-label": "Last active" },
+        "id": { "type": "string", "x-epack-label": "ID", "x-epack-kind": "identifier" },
+        "email": { "type": "string", "x-epack-label": "Email", "x-epack-summary": "Member email address.", "x-epack-kind": "identifier", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/", "x-epack-personal": true },
+        "name": { "type": "string", "x-epack-label": "Name", "x-epack-kind": "identifier", "x-epack-personal": true },
+        "org_role": { "type": "string", "x-epack-label": "Org role", "x-epack-summary": "Organization-level role.", "x-epack-kind": "enum", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/" },
+        "has_2fa": { "type": "boolean", "x-epack-label": "2FA", "x-epack-summary": "Whether two-factor authentication is enabled.", "x-epack-goal": true, "x-epack-kind": "status", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/account/auth/#two-factor-authentication", "x-epack-on": "Enabled", "x-epack-off": "Disabled" },
+        "sso_linked": { "type": "boolean", "x-epack-label": "SSO", "x-epack-summary": "Whether SSO is linked.", "x-epack-goal": true, "x-epack-kind": "status", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/", "x-epack-on": "Linked", "x-epack-off": "Not linked" },
+        "is_active": { "type": "boolean", "x-epack-label": "Active", "x-epack-summary": "Whether the member's Sentry account is active.", "x-epack-kind": "status" },
+        "date_created": { "type": "string", "x-epack-label": "Joined", "x-epack-kind": "identifier" },
+        "last_active": { "type": "string", "x-epack-label": "Last active", "x-epack-kind": "identifier" },
         "team_memberships": {
           "type": "array",
           "x-epack-level": "internal",
@@ -426,8 +510,8 @@
             "required": ["team_slug", "team_role"],
             "additionalProperties": false,
             "properties": {
-              "team_slug": { "type": "string", "x-epack-label": "Team" },
-              "team_role": { "type": "string", "x-epack-label": "Team role" }
+              "team_slug": { "type": "string", "x-epack-label": "Team", "x-epack-kind": "identifier" },
+              "team_role": { "type": "string", "x-epack-label": "Team role", "x-epack-kind": "identifier" }
             }
           },
           "x-epack-label": "Teams"
@@ -443,20 +527,26 @@
           "type": "integer",
           "x-epack-rollup": { "rows": "inventory", "as": "count", "truncated": "inventory_truncated" },
           "x-epack-label": "Total teams",
-          "x-epack-summary": "Total teams in the org."
+          "x-epack-summary": "Total teams in the org.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/organization/membership/#teams"
         },
-        "with_members_count": { "type": "integer", "x-epack-label": "Teams with members", "x-epack-summary": "Teams with at least one member." },
+        "with_members_count": { "type": "integer", "x-epack-label": "Teams with members", "x-epack-summary": "Teams with at least one member.", "x-epack-kind": "count", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/#teams" },
         "inventory": {
           "type": "array",
           "items": { "$ref": "#/$defs/team_inventory" },
           "x-epack-label": "Team inventory",
-          "x-epack-summary": "Per-team detail rows."
+          "x-epack-summary": "Per-team detail rows.",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://docs.sentry.io/organization/membership/#teams"
         },
         "inventory_truncated": {
           "type": "boolean",
           "description": "Present and true when inventory holds only the first 10,000 teams. The counts cover every team.",
           "x-epack-label": "Team list cut short",
-          "x-epack-summary": "True when the inventory holds only the first 10,000 teams. The counts cover every team."
+          "x-epack-summary": "True when the inventory holds only the first 10,000 teams. The counts cover every team.",
+          "x-epack-kind": "status"
         }
       }
     },
@@ -465,12 +555,12 @@
       "required": ["id", "slug", "name", "member_count", "project_count"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "x-epack-label": "ID" },
-        "slug": { "type": "string", "x-epack-label": "Slug", "x-epack-summary": "Team slug." },
-        "name": { "type": "string", "x-epack-label": "Name", "x-epack-summary": "Team display name." },
-        "member_count": { "type": "integer", "x-epack-label": "Members", "x-epack-summary": "Number of members in the team." },
-        "project_count": { "type": "integer", "x-epack-label": "Projects", "x-epack-summary": "Number of projects the team is assigned to." },
-        "date_created": { "type": "string", "x-epack-label": "Created" },
+        "id": { "type": "string", "x-epack-label": "ID", "x-epack-kind": "identifier" },
+        "slug": { "type": "string", "x-epack-label": "Slug", "x-epack-summary": "Team slug.", "x-epack-kind": "identifier", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/#teams" },
+        "name": { "type": "string", "x-epack-label": "Name", "x-epack-summary": "Team display name.", "x-epack-kind": "identifier", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/#teams" },
+        "member_count": { "type": "integer", "x-epack-label": "Members", "x-epack-summary": "Number of members in the team.", "x-epack-kind": "count", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/#teams" },
+        "project_count": { "type": "integer", "x-epack-label": "Projects", "x-epack-summary": "Number of projects the team is assigned to.", "x-epack-kind": "count" },
+        "date_created": { "type": "string", "x-epack-label": "Created", "x-epack-kind": "identifier" },
         "members": {
           "type": "array",
           "x-epack-level": "internal",
@@ -483,10 +573,11 @@
                 "type": ["string", "null"],
                 "x-epack-label": "User ID",
                 "x-epack-summary": "The ID of the member's Sentry user.",
-                "x-epack-null": "The member was invited and has not joined yet, so the member has no Sentry user"
+                "x-epack-null": "The member was invited and has not joined yet, so the member has no Sentry user",
+                "x-epack-kind": "identifier"
               },
-              "email": { "type": "string", "x-epack-label": "Email" },
-              "team_role": { "type": "string", "x-epack-label": "Team role" }
+              "email": { "type": "string", "x-epack-label": "Email", "x-epack-kind": "identifier", "x-epack-personal": true },
+              "team_role": { "type": "string", "x-epack-label": "Team role", "x-epack-kind": "identifier" }
             }
           },
           "x-epack-label": "Members"
@@ -500,20 +591,23 @@
       "properties": {
         "errors": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": { "type": "string", "x-epack-kind": "text" },
           "x-epack-label": "Errors",
-          "x-epack-summary": "Errors encountered during collection."
+          "x-epack-summary": "Errors encountered during collection.",
+          "x-epack-topic": "context"
         },
         "warnings": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": { "type": "string", "x-epack-kind": "text" },
           "x-epack-label": "Warnings",
-          "x-epack-summary": "Non-fatal warnings raised during collection."
+          "x-epack-summary": "Non-fatal warnings raised during collection.",
+          "x-epack-topic": "context"
         },
         "truncation": {
           "type": "object",
           "additionalProperties": { "type": "string", "x-epack-label": "Truncation note" },
-          "x-epack-label": "Truncation notes"
+          "x-epack-label": "Truncation notes",
+          "x-epack-topic": "logging_monitoring"
         }
       }
     }
