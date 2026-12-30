@@ -501,10 +501,9 @@
         "sso_linked": { "type": "boolean", "x-epack-label": "SSO", "x-epack-summary": "Whether SSO is linked.", "x-epack-goal": true, "x-epack-kind": "status", "x-epack-topic": "identity_access", "x-epack-source": "https://docs.sentry.io/organization/membership/", "x-epack-on": "Linked", "x-epack-off": "Not linked" },
         "is_active": { "type": "boolean", "x-epack-label": "Active", "x-epack-summary": "Whether the member's Sentry account is active.", "x-epack-kind": "status" },
         "date_created": { "type": "string", "x-epack-label": "Joined", "x-epack-kind": "identifier" },
-        "last_active": { "type": "string", "x-epack-label": "Last active", "x-epack-kind": "identifier" },
+        "last_active": { "type": "string", "x-epack-level": "internal", "x-epack-label": "Last active", "x-epack-kind": "identifier" },
         "team_memberships": {
           "type": "array",
-          "x-epack-level": "internal",
           "items": {
             "type": "object",
             "required": ["team_slug", "team_role"],
@@ -563,7 +562,6 @@
         "date_created": { "type": "string", "x-epack-label": "Created", "x-epack-kind": "identifier" },
         "members": {
           "type": "array",
-          "x-epack-level": "internal",
           "items": {
             "type": "object",
             "required": ["user_id", "email", "team_role"],

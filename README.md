@@ -9,18 +9,18 @@ See [docs/](docs/) for usage documentation.
 - **Auth posture:** whether SSO is configured, which provider, whether it is required for sign-in, and SCIM status
 - **Cron monitors:** scheduled job monitoring configuration, status, and alert targets
 - **Alert rules:** metric and issue alert rules with triggers and notification actions
-- **Users:** organization members with 2FA, SSO, and role information (audit+)
-- **Teams:** team structure with member counts and project assignments (audit+)
+- **Users:** organization members with their 2FA status, SSO status, role, and teams (audit+)
+- **Teams:** each team with its members, their team roles, and project counts (audit+)
 - **Monitoring summary:** combined posture answer across monitors and alert rules
 - **Access:** sign-in rules, member and admin 2FA, inactive members, and connected apps, in `artifacts/sentry.access-posture.json`
 
 ## Collection levels
 
-| Level | What's included |
-|-------|----------------|
-| `trust` | `auth` SSO posture, `monitoring_summary.alerts_or_monitors_enabled`, and the access file's flags and percentages |
-| `audit` | Aggregate counts, per-entity inventories, user/team metrics |
-| `internal` | Cross-entity detail: team memberships, integration IDs, open alert counts |
+| Level | Question it answers | What's included |
+|-------|---------------------|----------------|
+| `trust` | Are controls operating effectively? | `auth` SSO posture, `monitoring_summary.alerts_or_monitors_enabled`, and the access file's flags and percentages |
+| `audit` | Can a reviewer independently verify the controls? | Aggregate counts and per-entity inventories, with each user's teams and each team's members |
+| `internal` | Can someone investigate and remediate issues? | When each user was last active, open alert counts per monitor, and integration IDs on alert actions |
 
 ## Partial collection
 

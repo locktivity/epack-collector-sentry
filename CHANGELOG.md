@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.3.6
 
+- An audit run lists each user's teams (`users.inventory[].team_memberships`) and each team's members (`teams.inventory[].members`), with their team roles. Through v0.3.5 only an internal run did. An audit run now needs the `team:read` scope and makes at least one call per team. A token without the scope still collects, and these two values are left out with a `permission_denied` gap.
+- When each user was last active (`users.inventory[].last_active`) is written only at internal. Through v0.3.5 an audit run wrote it too. The access file still counts inactive members at audit and gives their percentage at every level.
 - The collector is built on epack v0.14.3.
 
 ## v0.3.5

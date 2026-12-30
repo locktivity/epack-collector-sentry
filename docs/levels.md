@@ -9,7 +9,7 @@ config:
 
 ### trust (default)
 
-Minimal data for establishing whether monitoring exists and how authentication is enforced.
+Are controls operating effectively? Minimal data for establishing whether monitoring exists and how authentication is enforced.
 
 | Section | Fields |
 |---------|--------|
@@ -22,28 +22,27 @@ No inventories, counts, user data, or team data are collected at trust.
 
 ### audit
 
-Aggregated counts and per-item inventories for compliance review.
+Can a reviewer independently verify the controls? Aggregated counts and per-item inventories.
 
 | Section | Fields |
 |---------|--------|
 | `monitoring_summary` | `alerts_or_monitors_enabled`, `total_monitoring_rules`, `cron_monitors`, `alert_rules`, `with_actions_pct` |
 | `monitors` | `total_count`, `active_count`, `active_pct`, `with_alert_targets_pct`, inventory (id, name, status, schedule, project, owner, connected workflows) |
 | `alert_rules` | `total_count`, `metric_alerts`, `issue_alerts`, `with_actions_pct`, inventory (id, name, type, aggregate, projects, environment, owner, triggers) |
-| `users` | `total_count`, `active_count`, `with_2fa_pct`, `with_sso_pct`, `admin_count`, inventory (id, email, role, active, 2fa, sso) |
-| `teams` | `total_count`, inventory (slug, name, member_count, project_count) |
+| `users` | `total_count`, `active_count`, `with_2fa_pct`, `with_sso_pct`, `admin_count`, inventory (id, email, role, active, 2fa, sso, `team_memberships` with the user's role in each team) |
+| `teams` | `total_count`, inventory (slug, name, member_count, project_count, `members` with their team roles) |
 
 Each inventory holds at most 10,000 entries. When a list is longer, the counts still cover every entry, and the section has `inventory_truncated: true`.
 
 ### internal
 
-Everything from audit, plus cross-entity detail for internal analysis.
+Can someone investigate and remediate issues? Everything from audit, plus:
 
 | Additional fields | Description |
 |-------------------|-------------|
+| `users[].last_active` | When each user was last active |
 | `monitors[].open_alert_count` | Count of unresolved incidents per monitor |
 | `alert_rules[].triggers[].actions[].integration_id` | Integration identifiers on alert actions |
-| `users[].team_memberships` | Which teams each user belongs to and their role |
-| `teams[].members` | Full member list per team with roles |
 
 ### The access file
 
@@ -58,6 +57,6 @@ Local members are the members who can sign in without SSO. A member is counted a
 | `org:read` | trust+ | Organization metadata, SSO posture, projects, integrations, and Sentry app installations. From audit, teams. |
 | `alerts:read` | trust+ | Monitors and alert rules |
 | `member:read` | trust+ | Organization members. A trust run reads them for the access file only. |
-| `team:read` | internal | Team members |
+| `team:read` | audit+ | Team members and each user's teams |
 
 A missing scope other than `org:read` leaves out the values it covers instead of failing the run. See [configuration](configuration.md).

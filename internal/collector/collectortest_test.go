@@ -531,6 +531,9 @@ func TestRunSkipsRollupsOverCappedInventories(t *testing.T) {
 		{URL: kitIntegrationsURL, Body: `[]`},
 		{URL: kitInstallationsURL, Body: `[]`},
 	}
+	for i := range n {
+		responses = append(responses, collectortest.Response{URL: fmt.Sprintf("%s/teams/acme-corp/t%d/members/", kitAPI, i), Body: `[]`})
+	}
 	config := kitConfig()
 	config["level"] = "audit"
 	res := runInProcess(t, config, kitSecrets(), responses)

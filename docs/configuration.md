@@ -35,7 +35,7 @@ collectors:
 | `org:read` | trust+ | Organization metadata, SSO settings, projects, integrations, and Sentry app installations. From audit, teams. |
 | `alerts:read` | trust+ | Monitors and alert rules |
 | `member:read` | trust+ | Organization members. A trust run reads them for `artifacts/sentry.access-posture.json` only. |
-| `team:read` | internal | Team members |
+| `team:read` | audit+ | Team members and each user's teams |
 
 The collector checks `org:read` when it signs in, and the run fails without it. A token without one of the other scopes still collects: the values that scope covers are left out and listed in `artifacts/sentry.collector-result.json` with the code `permission_denied`.
 

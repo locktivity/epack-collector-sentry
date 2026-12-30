@@ -79,8 +79,8 @@ func computeUserMetrics(members []sentry.Member, level Level, teamMemberships Te
 		}
 		inv := make([]UserInventory, 0, len(items))
 		for _, mem := range items {
-			item := buildUserInventory(mem)
-			if level.AtLeast(LevelInternal) && teamMemberships != nil {
+			item := buildUserInventory(mem, level)
+			if teamMemberships != nil {
 				item.TeamMemberships = append([]TeamMembership{}, teamMemberships[mem.ID]...)
 			}
 			inv = append(inv, item)
@@ -91,7 +91,7 @@ func computeUserMetrics(members []sentry.Member, level Level, teamMemberships Te
 	return m, truncationMsg
 }
 
-func buildUserInventory(mem sentry.Member) UserInventory {
+func buildUserInventory(mem sentry.Member, level Level) UserInventory {
 	item := UserInventory{
 		ID:          mem.ID,
 		Email:       mem.Email,
@@ -104,7 +104,9 @@ func buildUserInventory(mem sentry.Member) UserInventory {
 	if mem.User != nil {
 		item.Has2FA = mem.User.Has2fa
 		item.IsActive = mem.User.IsActive
-		item.LastActive = mem.User.LastActive
+		if level.AtLeast(LevelInternal) {
+			item.LastActive = mem.User.LastActive
+		}
 	}
 
 	return item

@@ -64,19 +64,17 @@ func computeTeamMetrics(teams []sentry.Team, level Level, teamMembers TeamMember
 				ProjectCount: len(t.Projects),
 				DateCreated:  t.DateCreated,
 			}
-			if level.AtLeast(LevelInternal) && teamMembers != nil {
-				if members, ok := teamMembers[t.Slug]; ok {
-					details := make([]TeamMemberDetail, 0, len(members))
-					for _, tm := range members {
-						detail := TeamMemberDetail{Email: tm.Email, TeamRole: tm.TeamRole}
-						if tm.User != nil {
-							id := tm.User.ID
-							detail.UserID = &id
-						}
-						details = append(details, detail)
+			if members, ok := teamMembers[t.Slug]; ok {
+				details := make([]TeamMemberDetail, 0, len(members))
+				for _, tm := range members {
+					detail := TeamMemberDetail{Email: tm.Email, TeamRole: tm.TeamRole}
+					if tm.User != nil {
+						id := tm.User.ID
+						detail.UserID = &id
 					}
-					ti.Members = details
+					details = append(details, detail)
 				}
+				ti.Members = details
 			}
 			inv = append(inv, ti)
 		}

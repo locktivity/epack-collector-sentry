@@ -81,7 +81,7 @@ func TestComputeTeamMetrics_InternalIncludesMembers(t *testing.T) {
 		},
 	}
 
-	m, _ := computeTeamMetrics(teams, LevelInternal, teamMembers)
+	m, _ := computeTeamMetrics(teams, LevelAudit, teamMembers)
 
 	if len(m.Inventory) != 1 {
 		t.Fatalf("expected 1 inventory item, got %d", len(m.Inventory))
@@ -112,7 +112,7 @@ func TestComputeTeamMetrics_MemberUserID(t *testing.T) {
 		},
 	}
 
-	m, _ := computeTeamMetrics(teams, LevelInternal, teamMembers)
+	m, _ := computeTeamMetrics(teams, LevelAudit, teamMembers)
 
 	members := m.Inventory[0].Members
 	if len(members) != 2 {
@@ -126,22 +126,5 @@ func TestComputeTeamMetrics_MemberUserID(t *testing.T) {
 	}
 	if got := members[1].UserID; got != nil {
 		t.Errorf("UserID = %q for a member with no user, want nil", *got)
-	}
-}
-
-func TestComputeTeamMetrics_AuditOmitsMembers(t *testing.T) {
-	teams := []sentry.Team{
-		{ID: "t1", Slug: "backend", Name: "Backend", MemberCount: 2},
-	}
-	teamMembers := TeamMembersMap{
-		"backend": {
-			{ID: "u1", Email: "jane@acme.com", TeamRole: "admin"},
-		},
-	}
-
-	m, _ := computeTeamMetrics(teams, LevelAudit, teamMembers)
-
-	if m.Inventory[0].Members != nil {
-		t.Errorf("expected nil members at audit level, got %v", m.Inventory[0].Members)
 	}
 }

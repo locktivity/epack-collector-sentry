@@ -1330,7 +1330,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ],
         "copies": [
           {
@@ -1362,7 +1362,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ],
         "copies": [
           {
@@ -1426,7 +1426,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ],
         "copies": [
           {
@@ -1502,7 +1502,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/denominator_alert_rules": {
@@ -1518,7 +1518,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory": {
@@ -1598,7 +1598,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/date_created": {
@@ -1618,7 +1618,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/detection_type": {
@@ -1658,7 +1658,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/environment": {
@@ -1694,7 +1694,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/id": {
@@ -1714,7 +1714,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/name": {
@@ -1734,7 +1734,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/owner": {
@@ -1798,7 +1798,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/project": {
@@ -1834,7 +1834,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/status": {
@@ -1862,7 +1862,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/threshold_type": {
@@ -1922,7 +1922,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/time_window_minutes": {
@@ -1966,7 +1966,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/triggers/*/actions/*/integration_id": {
@@ -2074,7 +2074,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/triggers/*/actions/*/target_type": {
@@ -2146,7 +2146,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/triggers/*/actions/*/type": {
@@ -2218,7 +2218,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/triggers/*/label": {
@@ -2282,7 +2282,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/inventory/*/type": {
@@ -2314,7 +2314,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/issue_alert_count": {
@@ -2346,7 +2346,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/metric_alert_count": {
@@ -2378,7 +2378,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/total_count": {
@@ -2394,7 +2394,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/with_actions_count": {
@@ -2418,7 +2418,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/alert_rules/with_actions_pct": {
@@ -2458,7 +2458,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/auth/scim_enabled": {
@@ -2512,7 +2512,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/auth/sso_configured": {
@@ -2534,7 +2534,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/auth/sso_provider": {
@@ -2580,7 +2580,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/auth/sso_required": {
@@ -2634,7 +2634,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/collected_at": {
@@ -2749,67 +2749,67 @@
           },
           {
             "role": "condition",
+            "line": "internal/collector/collector.go:243"
+          },
+          {
+            "role": "input",
             "line": "internal/collector/collector.go:244"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:245"
+            "role": "condition",
+            "line": "internal/collector/collector.go:246"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:247"
+            "line": "internal/collector/collector.go:248"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:259"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:265"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:249"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/collector.go:260"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/collector.go:266"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:267"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:268"
+            "role": "condition",
+            "line": "internal/collector/collector.go:270"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:271"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:272"
+            "role": "condition",
+            "line": "internal/collector/collector.go:273"
           },
           {
-            "role": "condition",
+            "role": "assign",
             "line": "internal/collector/collector.go:274"
           },
           {
-            "role": "assign",
-            "line": "internal/collector/collector.go:275"
-          },
-          {
             "role": "condition",
-            "line": "internal/collector/collector.go:289"
+            "line": "internal/collector/collector.go:288"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:290"
+            "line": "internal/collector/collector.go:289"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:292"
+            "line": "internal/collector/collector.go:291"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:293"
+            "line": "internal/collector/collector.go:292"
           },
           {
             "role": "condition",
@@ -2898,23 +2898,23 @@
             "line": "internal/collector/collector.go:235"
           },
           {
+            "role": "condition",
+            "line": "internal/collector/collector.go:243"
+          },
+          {
             "role": "input",
-            "line": "internal/collector/collector.go:240"
+            "line": "internal/collector/collector.go:245"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:244"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/collector.go:246"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:247"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/collector/collector.go:248"
           },
           {
@@ -2922,16 +2922,12 @@
             "line": "internal/collector/collector.go:249"
           },
           {
-            "role": "condition",
+            "role": "assign",
             "line": "internal/collector/collector.go:250"
           },
           {
-            "role": "assign",
-            "line": "internal/collector/collector.go:251"
-          },
-          {
             "role": "input",
-            "line": "internal/collector/collector.go:252"
+            "line": "internal/collector/collector.go:251"
           }
         ]
       },
@@ -2992,23 +2988,23 @@
             "line": "internal/collector/collector.go:235"
           },
           {
+            "role": "condition",
+            "line": "internal/collector/collector.go:243"
+          },
+          {
             "role": "input",
-            "line": "internal/collector/collector.go:240"
+            "line": "internal/collector/collector.go:245"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:244"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/collector.go:246"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:247"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/collector/collector.go:248"
           },
           {
@@ -3016,16 +3012,12 @@
             "line": "internal/collector/collector.go:249"
           },
           {
-            "role": "condition",
+            "role": "assign",
             "line": "internal/collector/collector.go:250"
           },
           {
-            "role": "assign",
-            "line": "internal/collector/collector.go:251"
-          },
-          {
             "role": "input",
-            "line": "internal/collector/collector.go:252"
+            "line": "internal/collector/collector.go:251"
           }
         ]
       },
@@ -3066,7 +3058,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitoring_summary/alerts_or_monitors_enabled": {
@@ -3128,7 +3120,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitoring_summary/total_monitoring_rules": {
@@ -3173,7 +3165,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitoring_summary/with_actions_pct": {
@@ -3230,7 +3222,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors": {
@@ -3296,7 +3288,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/active_count": {
@@ -3322,7 +3314,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/denominator_monitors": {
@@ -3336,7 +3328,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/disabled_count": {
@@ -3362,7 +3354,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory": {
@@ -3417,7 +3409,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/connected_workflows/*/target_identifier": {
@@ -3439,7 +3431,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/connected_workflows/*/target_type": {
@@ -3485,7 +3477,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/environments": {
@@ -3504,7 +3496,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/environments/*": {
@@ -3523,7 +3515,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/id": {
@@ -3537,7 +3529,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/is_muted": {
@@ -3551,7 +3543,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/latest_group/active_incident": {
@@ -3570,7 +3562,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/latest_group/active_incident/resolving_timestamp": {
@@ -3589,7 +3581,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/latest_group/active_incident/starting_timestamp": {
@@ -3611,7 +3603,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/latest_group/environment": {
@@ -3629,7 +3621,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/latest_group/last_check_in": {
@@ -3647,7 +3639,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/latest_group/next_check_in": {
@@ -3665,7 +3657,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/latest_group/status": {
@@ -3683,7 +3675,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/name": {
@@ -3697,7 +3689,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/open_alert_count": {
@@ -3719,7 +3711,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/owner": {
@@ -3765,7 +3757,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/project": {
@@ -3779,7 +3771,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/schedule": {
@@ -3793,7 +3785,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/schedule/*": {
@@ -3801,7 +3793,7 @@
           "sentry.monitors.list"
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/schedule_type": {
@@ -3815,7 +3807,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/status": {
@@ -3829,7 +3821,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/inventory/*/type": {
@@ -3843,7 +3835,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/muted_count": {
@@ -3865,7 +3857,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/total_count": {
@@ -3879,7 +3871,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/with_alert_targets_count": {
@@ -3901,7 +3893,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/monitors/with_alert_targets_pct": {
@@ -3939,7 +3931,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/organization": {
@@ -3984,48 +3976,44 @@
             "line": "internal/collector/collector.go:240"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:241"
+            "role": "condition",
+            "line": "internal/collector/collector.go:243"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:244"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:245"
+            "role": "condition",
+            "line": "internal/collector/collector.go:246"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:247"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/collector/collector.go:248"
           },
           {
+            "role": "input",
+            "line": "internal/collector/collector.go:259"
+          },
+          {
             "role": "condition",
-            "line": "internal/collector/collector.go:249"
+            "line": "internal/collector/collector.go:288"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:260"
-          },
-          {
-            "role": "condition",
             "line": "internal/collector/collector.go:289"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:290"
-          },
-          {
             "role": "assign",
-            "line": "internal/collector/collector.go:291"
+            "line": "internal/collector/collector.go:290"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory": {
@@ -4060,11 +4048,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/teams.go:81"
+            "line": "internal/collector/teams.go:79"
           },
           {
             "role": "assign",
-            "line": "internal/collector/teams.go:83"
+            "line": "internal/collector/teams.go:81"
           }
         ]
       },
@@ -4099,7 +4087,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/id": {
@@ -4133,7 +4121,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/member_count": {
@@ -4167,7 +4155,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/members": {
@@ -4201,32 +4189,28 @@
             "line": "internal/collector/teams.go:67"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/teams.go:68"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/collector/teams.go:69"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/teams.go:70"
           },
           {
             "role": "input",
-            "line": "internal/collector/teams.go:71"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/teams.go:76"
+            "line": "internal/collector/teams.go:75"
           },
           {
             "role": "assign",
-            "line": "internal/collector/teams.go:78"
+            "line": "internal/collector/teams.go:77"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/members/*/email": {
@@ -4261,19 +4245,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/teams.go:68"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/teams.go:70"
+            "line": "internal/collector/teams.go:69"
           },
           {
             "role": "assign",
-            "line": "internal/collector/teams.go:71"
+            "line": "internal/collector/teams.go:70"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/members/*/team_role": {
@@ -4308,19 +4288,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/teams.go:68"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/teams.go:70"
+            "line": "internal/collector/teams.go:69"
           },
           {
             "role": "assign",
-            "line": "internal/collector/teams.go:71"
+            "line": "internal/collector/teams.go:70"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/members/*/user_id": {
@@ -4355,27 +4331,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/teams.go:68"
+            "line": "internal/collector/teams.go:69"
           },
           {
             "role": "condition",
-            "line": "internal/collector/teams.go:70"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/teams.go:72"
+            "line": "internal/collector/teams.go:71"
           },
           {
             "role": "input",
-            "line": "internal/collector/teams.go:73"
+            "line": "internal/collector/teams.go:72"
           },
           {
             "role": "assign",
-            "line": "internal/collector/teams.go:74"
+            "line": "internal/collector/teams.go:73"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/name": {
@@ -4409,7 +4381,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/project_count": {
@@ -4443,7 +4415,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/inventory/*/slug": {
@@ -4477,7 +4449,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/total_count": {
@@ -4491,7 +4463,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/teams/with_members_count": {
@@ -4513,7 +4485,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users": {
@@ -4538,64 +4510,60 @@
             "line": "internal/collector/collector.go:241"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:242"
+            "role": "condition",
+            "line": "internal/collector/collector.go:243"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:244"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:245"
+            "role": "condition",
+            "line": "internal/collector/collector.go:246"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:247"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/collector/collector.go:248"
           },
           {
+            "role": "input",
+            "line": "internal/collector/collector.go:253"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:259"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:265"
+          },
+          {
             "role": "condition",
-            "line": "internal/collector/collector.go:249"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/collector.go:254"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/collector.go:260"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/collector.go:266"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:267"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:268"
+            "role": "condition",
+            "line": "internal/collector/collector.go:270"
           },
           {
-            "role": "condition",
+            "role": "input",
             "line": "internal/collector/collector.go:271"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:272"
-          },
-          {
             "role": "assign",
-            "line": "internal/collector/collector.go:273"
+            "line": "internal/collector/collector.go:272"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/active_count": {
@@ -4621,7 +4589,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/denominator_active_users": {
@@ -4635,7 +4603,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/has_2fa_count": {
@@ -4657,7 +4625,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/has_2fa_pct": {
@@ -4695,7 +4663,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory": {
@@ -4749,7 +4717,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/email": {
@@ -4763,7 +4731,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/has_2fa": {
@@ -4781,7 +4749,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/id": {
@@ -4795,7 +4763,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/is_active": {
@@ -4813,7 +4781,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/last_active": {
@@ -4826,12 +4794,16 @@
             "line": "internal/collector/users.go:104"
           },
           {
-            "role": "assign",
+            "role": "condition",
             "line": "internal/collector/users.go:107"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/users.go:108"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/name": {
@@ -4845,7 +4817,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/org_role": {
@@ -4859,7 +4831,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/sso_linked": {
@@ -4873,7 +4845,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/team_memberships": {
@@ -4913,8 +4885,8 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:283",
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:282",
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/team_memberships/*/team_role": {
@@ -4926,20 +4898,20 @@
         "code": [
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:305"
+            "line": "internal/collector/collector.go:304"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:306"
+            "line": "internal/collector/collector.go:305"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:309"
+            "line": "internal/collector/collector.go:308"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:283",
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:282",
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/inventory/*/team_memberships/*/team_slug": {
@@ -4951,20 +4923,20 @@
         "code": [
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:305"
+            "line": "internal/collector/collector.go:304"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:306"
+            "line": "internal/collector/collector.go:305"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:308"
+            "line": "internal/collector/collector.go:307"
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:283",
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:282",
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/pending_count": {
@@ -4986,7 +4958,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/sso_linked_count": {
@@ -5008,7 +4980,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/sso_linked_pct": {
@@ -5046,7 +5018,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       },
       "/users/total_count": {
@@ -5060,7 +5032,7 @@
           }
         ],
         "gaps": [
-          "internal/collector/collector.go:319"
+          "internal/collector/collector.go:318"
         ]
       }
     }
@@ -5278,39 +5250,38 @@
     "internal/collector/collector.go:233": "\tif teamsErr != nil {",
     "internal/collector/collector.go:234": "\t\tif isPermissionError(teamsErr) {",
     "internal/collector/collector.go:235": "\t\t\tdiag.Warnings = append(diag.Warnings, \"org:read scope missing; team metrics unavailable\")",
-    "internal/collector/collector.go:240": "\tinternal := c.level.AtLeast(LevelInternal)",
-    "internal/collector/collector.go:241": "\tvar teamMembersMap TeamMembersMap",
-    "internal/collector/collector.go:242": "\trosterErrs := map[string]error{}",
-    "internal/collector/collector.go:244": "\tif internal \u0026\u0026 teamsErr == nil {",
-    "internal/collector/collector.go:245": "\t\tteamMembersMap = make(TeamMembersMap)",
-    "internal/collector/collector.go:246": "\t\twarned := false",
-    "internal/collector/collector.go:247": "\t\tfor _, team := range teams {",
-    "internal/collector/collector.go:248": "\t\t\ttmembers, tmErr := c.client.ListTeamMembers(ctx, team.Slug)",
-    "internal/collector/collector.go:249": "\t\t\tif tmErr != nil {",
-    "internal/collector/collector.go:250": "\t\t\t\tif isPermissionError(tmErr) \u0026\u0026 !warned {",
-    "internal/collector/collector.go:251": "\t\t\t\t\tdiag.Warnings = append(diag.Warnings, \"team:read scope missing; team member details unavailable\")",
-    "internal/collector/collector.go:252": "\t\t\t\t\twarned = true",
-    "internal/collector/collector.go:254": "\t\t\t\trosterErrs[team.Slug] = tmErr",
-    "internal/collector/collector.go:260": "\t\t\tteamMembersMap[team.Slug] = tmembers",
-    "internal/collector/collector.go:266": "\tvar teamMemberships TeamMembershipMap",
-    "internal/collector/collector.go:267": "\tif internal \u0026\u0026 teamsErr == nil \u0026\u0026 len(rosterErrs) == 0 {",
-    "internal/collector/collector.go:268": "\t\tteamMemberships = membershipsByUser(teams, teamMembersMap)",
-    "internal/collector/collector.go:271": "\tif membersErr == nil {",
-    "internal/collector/collector.go:272": "\t\tuserMetrics, userTrunc := computeUserMetrics(members, c.level, teamMemberships)",
-    "internal/collector/collector.go:273": "\t\tout.Users = \u0026userMetrics",
-    "internal/collector/collector.go:274": "\t\tif userTrunc != nil {",
-    "internal/collector/collector.go:275": "\t\t\tdiag.Truncation[\"users\"] = *userTrunc",
-    "internal/collector/collector.go:283": "\t\t\t\t\tc.rec.Partial(location(pointer), len(rosterErrs), firstRosterErr)",
-    "internal/collector/collector.go:289": "\tif teamsErr == nil {",
-    "internal/collector/collector.go:290": "\t\tteamMetrics, teamTrunc := computeTeamMetrics(teams, c.level, teamMembersMap)",
-    "internal/collector/collector.go:291": "\t\tout.Teams = \u0026teamMetrics",
-    "internal/collector/collector.go:292": "\t\tif teamTrunc != nil {",
-    "internal/collector/collector.go:293": "\t\t\tdiag.Truncation[\"teams\"] = *teamTrunc",
-    "internal/collector/collector.go:305": "\tfor _, team := range teams {",
-    "internal/collector/collector.go:306": "\t\tfor _, tm := range teamMembers[team.Slug] {",
-    "internal/collector/collector.go:308": "\t\t\t\tTeamSlug: team.Slug,",
-    "internal/collector/collector.go:309": "\t\t\t\tTeamRole: tm.TeamRole,",
-    "internal/collector/collector.go:319": "\t\tc.rec.NotCollected(location(pointer), err)",
+    "internal/collector/collector.go:240": "\tvar teamMembersMap TeamMembersMap",
+    "internal/collector/collector.go:241": "\trosterErrs := map[string]error{}",
+    "internal/collector/collector.go:243": "\tif teamsErr == nil {",
+    "internal/collector/collector.go:244": "\t\tteamMembersMap = make(TeamMembersMap)",
+    "internal/collector/collector.go:245": "\t\twarned := false",
+    "internal/collector/collector.go:246": "\t\tfor _, team := range teams {",
+    "internal/collector/collector.go:247": "\t\t\ttmembers, tmErr := c.client.ListTeamMembers(ctx, team.Slug)",
+    "internal/collector/collector.go:248": "\t\t\tif tmErr != nil {",
+    "internal/collector/collector.go:249": "\t\t\t\tif isPermissionError(tmErr) \u0026\u0026 !warned {",
+    "internal/collector/collector.go:250": "\t\t\t\t\tdiag.Warnings = append(diag.Warnings, \"team:read scope missing; team member details unavailable\")",
+    "internal/collector/collector.go:251": "\t\t\t\t\twarned = true",
+    "internal/collector/collector.go:253": "\t\t\t\trosterErrs[team.Slug] = tmErr",
+    "internal/collector/collector.go:259": "\t\t\tteamMembersMap[team.Slug] = tmembers",
+    "internal/collector/collector.go:265": "\tvar teamMemberships TeamMembershipMap",
+    "internal/collector/collector.go:266": "\tif teamsErr == nil \u0026\u0026 len(rosterErrs) == 0 {",
+    "internal/collector/collector.go:267": "\t\tteamMemberships = membershipsByUser(teams, teamMembersMap)",
+    "internal/collector/collector.go:270": "\tif membersErr == nil {",
+    "internal/collector/collector.go:271": "\t\tuserMetrics, userTrunc := computeUserMetrics(members, c.level, teamMemberships)",
+    "internal/collector/collector.go:272": "\t\tout.Users = \u0026userMetrics",
+    "internal/collector/collector.go:273": "\t\tif userTrunc != nil {",
+    "internal/collector/collector.go:274": "\t\t\tdiag.Truncation[\"users\"] = *userTrunc",
+    "internal/collector/collector.go:282": "\t\t\t\t\tc.rec.Partial(location(pointer), len(rosterErrs), firstRosterErr)",
+    "internal/collector/collector.go:288": "\tif teamsErr == nil {",
+    "internal/collector/collector.go:289": "\t\tteamMetrics, teamTrunc := computeTeamMetrics(teams, c.level, teamMembersMap)",
+    "internal/collector/collector.go:290": "\t\tout.Teams = \u0026teamMetrics",
+    "internal/collector/collector.go:291": "\t\tif teamTrunc != nil {",
+    "internal/collector/collector.go:292": "\t\t\tdiag.Truncation[\"teams\"] = *teamTrunc",
+    "internal/collector/collector.go:304": "\tfor _, team := range teams {",
+    "internal/collector/collector.go:305": "\t\tfor _, tm := range teamMembers[team.Slug] {",
+    "internal/collector/collector.go:307": "\t\t\t\tTeamSlug: team.Slug,",
+    "internal/collector/collector.go:308": "\t\t\t\tTeamRole: tm.TeamRole,",
+    "internal/collector/collector.go:318": "\t\tc.rec.NotCollected(location(pointer), err)",
     "internal/collector/config.go:19": "\tif raw == nil {",
     "internal/collector/config.go:24": "\tif !ok {",
     "internal/collector/config.go:28": "\tif !ok || orgStr == \"\" {",
@@ -5422,18 +5393,17 @@
     "internal/collector/teams.go:63": "\t\t\t\tMemberCount:  t.MemberCount,",
     "internal/collector/teams.go:64": "\t\t\t\tProjectCount: len(t.Projects),",
     "internal/collector/teams.go:65": "\t\t\t\tDateCreated:  t.DateCreated,",
-    "internal/collector/teams.go:67": "\t\t\tif level.AtLeast(LevelInternal) \u0026\u0026 teamMembers != nil {",
-    "internal/collector/teams.go:68": "\t\t\t\tif members, ok := teamMembers[t.Slug]; ok {",
-    "internal/collector/teams.go:69": "\t\t\t\t\tdetails := make([]TeamMemberDetail, 0, len(members))",
-    "internal/collector/teams.go:70": "\t\t\t\t\tfor _, tm := range members {",
-    "internal/collector/teams.go:71": "\t\t\t\t\t\tdetail := TeamMemberDetail{Email: tm.Email, TeamRole: tm.TeamRole}",
-    "internal/collector/teams.go:72": "\t\t\t\t\t\tif tm.User != nil {",
-    "internal/collector/teams.go:73": "\t\t\t\t\t\t\tid := tm.User.ID",
-    "internal/collector/teams.go:74": "\t\t\t\t\t\t\tdetail.UserID = \u0026id",
-    "internal/collector/teams.go:76": "\t\t\t\t\t\tdetails = append(details, detail)",
-    "internal/collector/teams.go:78": "\t\t\t\t\tti.Members = details",
-    "internal/collector/teams.go:81": "\t\t\tinv = append(inv, ti)",
-    "internal/collector/teams.go:83": "\t\tm.Inventory = inv",
+    "internal/collector/teams.go:67": "\t\t\tif members, ok := teamMembers[t.Slug]; ok {",
+    "internal/collector/teams.go:68": "\t\t\t\tdetails := make([]TeamMemberDetail, 0, len(members))",
+    "internal/collector/teams.go:69": "\t\t\t\tfor _, tm := range members {",
+    "internal/collector/teams.go:70": "\t\t\t\t\tdetail := TeamMemberDetail{Email: tm.Email, TeamRole: tm.TeamRole}",
+    "internal/collector/teams.go:71": "\t\t\t\t\tif tm.User != nil {",
+    "internal/collector/teams.go:72": "\t\t\t\t\t\tid := tm.User.ID",
+    "internal/collector/teams.go:73": "\t\t\t\t\t\tdetail.UserID = \u0026id",
+    "internal/collector/teams.go:75": "\t\t\t\t\tdetails = append(details, detail)",
+    "internal/collector/teams.go:77": "\t\t\t\tti.Members = details",
+    "internal/collector/teams.go:79": "\t\t\tinv = append(inv, ti)",
+    "internal/collector/teams.go:81": "\t\tm.Inventory = inv",
     "internal/collector/users.go:44": "\t\tTotalCount:             len(members),",
     "internal/collector/users.go:45": "\t\tDenominatorActiveUsers: len(members),",
     "internal/collector/users.go:48": "\tfor _, mem := range members {",
@@ -5456,8 +5426,8 @@
     "internal/collector/users.go:77": "\t\t\titems = items[:maxInventorySize]",
     "internal/collector/users.go:80": "\t\tinv := make([]UserInventory, 0, len(items))",
     "internal/collector/users.go:81": "\t\tfor _, mem := range items {",
-    "internal/collector/users.go:82": "\t\t\titem := buildUserInventory(mem)",
-    "internal/collector/users.go:83": "\t\t\tif level.AtLeast(LevelInternal) \u0026\u0026 teamMemberships != nil {",
+    "internal/collector/users.go:82": "\t\t\titem := buildUserInventory(mem, level)",
+    "internal/collector/users.go:83": "\t\t\tif teamMemberships != nil {",
     "internal/collector/users.go:84": "\t\t\t\titem.TeamMemberships = append([]TeamMembership{}, teamMemberships[mem.ID]...)",
     "internal/collector/users.go:86": "\t\t\tinv = append(inv, item)",
     "internal/collector/users.go:88": "\t\tm.Inventory = inv",
@@ -5470,7 +5440,8 @@
     "internal/collector/users.go:104": "\tif mem.User != nil {",
     "internal/collector/users.go:105": "\t\titem.Has2FA = mem.User.Has2fa",
     "internal/collector/users.go:106": "\t\titem.IsActive = mem.User.IsActive",
-    "internal/collector/users.go:107": "\t\titem.LastActive = mem.User.LastActive",
+    "internal/collector/users.go:107": "\t\tif level.AtLeast(LevelInternal) {",
+    "internal/collector/users.go:108": "\t\t\titem.LastActive = mem.User.LastActive",
     "internal/sentry/client.go:194": "\tif err != nil {",
     "internal/sentry/client.go:199": "\tswitch resp.StatusCode {",
     "internal/sentry/client.go:200": "\tcase http.StatusOK:",

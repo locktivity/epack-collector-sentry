@@ -290,8 +290,8 @@ func TestCollect_AuditLevel(t *testing.T) {
 	if out.Users.TotalCount != 2 {
 		t.Errorf("Users.TotalCount = %d, want 2", out.Users.TotalCount)
 	}
-	if out.Users.Inventory[0].TeamMemberships != nil {
-		t.Error("TeamMemberships should be nil at audit level")
+	if got := out.Users.Inventory[0].TeamMemberships; len(got) != 1 || got[0].TeamSlug != "backend" {
+		t.Errorf("first user's teams = %+v, want backend", got)
 	}
 
 	if out.Teams == nil {
@@ -300,8 +300,11 @@ func TestCollect_AuditLevel(t *testing.T) {
 	if out.Teams.TotalCount != 1 {
 		t.Errorf("Teams.TotalCount = %d, want 1", out.Teams.TotalCount)
 	}
-	if out.Teams.Inventory[0].Members != nil {
-		t.Error("Team Members should be nil at audit level")
+	if got := out.Teams.Inventory[0].Members; len(got) != 2 {
+		t.Errorf("team members = %+v, want 2", got)
+	}
+	if out.Monitors.Inventory[0].OpenAlertCount != nil {
+		t.Error("OpenAlertCount should be nil at audit level")
 	}
 }
 
@@ -310,23 +313,6 @@ func TestCollect_InternalLevel(t *testing.T) {
 	out, err := c.Collect(context.Background())
 	if err != nil {
 		t.Fatalf("Collect() error: %v", err)
-	}
-
-	if out.Users.Inventory[0].TeamMemberships == nil {
-		t.Fatal("TeamMemberships should be populated at internal")
-	}
-	if len(out.Users.Inventory[0].TeamMemberships) != 1 {
-		t.Errorf("TeamMemberships len = %d, want 1", len(out.Users.Inventory[0].TeamMemberships))
-	}
-	if out.Users.Inventory[0].TeamMemberships[0].TeamSlug != "backend" {
-		t.Errorf("TeamSlug = %q, want %q", out.Users.Inventory[0].TeamMemberships[0].TeamSlug, "backend")
-	}
-
-	if out.Teams.Inventory[0].Members == nil {
-		t.Fatal("Team Members should be populated at internal")
-	}
-	if len(out.Teams.Inventory[0].Members) != 2 {
-		t.Errorf("Team Members len = %d, want 2", len(out.Teams.Inventory[0].Members))
 	}
 
 	if out.Monitors.Inventory[0].OpenAlertCount == nil {
@@ -502,7 +488,7 @@ func TestCollect_OutputIsValidJSON(t *testing.T) {
 func TestCollect_TeamMemberPermissionDenied(t *testing.T) {
 	fake := richFake()
 	fake.teamMembersErr = &sentry.APIError{StatusCode: http.StatusForbidden, Body: "forbidden"}
-	c := testCollector(fake, LevelInternal)
+	c := testCollector(fake, LevelAudit)
 	out, err := c.Collect(context.Background())
 	if err != nil {
 		t.Fatalf("Collect() error: %v", err)
@@ -527,11 +513,11 @@ func TestCollect_TeamMemberPermissionDenied(t *testing.T) {
 	expectGap(t, c, "/users/inventory/0/team_memberships", componentsdk.GapPartial, componentsdk.CodePermissionDenied)
 }
 
-func TestCollect_InternalListsReadAsEmptyAreEmpty(t *testing.T) {
+func TestCollect_ListsReadAsEmptyAreEmpty(t *testing.T) {
 	fake := richFake()
 	fake.teams = append(fake.teams, sentry.Team{ID: "t2", Slug: "empty", Name: "Empty"})
 	fake.members = append(fake.members, sentry.Member{ID: "u3", Email: "solo@acme.com", User: &sentry.MemberUser{IsActive: true}})
-	c := testCollector(fake, LevelInternal)
+	c := testCollector(fake, LevelAudit)
 	out, err := c.Collect(context.Background())
 	if err != nil {
 		t.Fatalf("Collect() error: %v", err)
@@ -550,7 +536,7 @@ func TestCollect_InternalListsReadAsEmptyAreEmpty(t *testing.T) {
 func TestCollect_TeamsFailureLeavesUserTeamsOut(t *testing.T) {
 	fake := richFake()
 	fake.teamsErr = &sentry.APIError{StatusCode: http.StatusBadGateway, Body: "bad gateway"}
-	c := testCollector(fake, LevelInternal)
+	c := testCollector(fake, LevelAudit)
 	out, err := c.Collect(context.Background())
 	if err != nil {
 		t.Fatalf("Collect() error: %v", err)

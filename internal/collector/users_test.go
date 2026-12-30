@@ -109,12 +109,17 @@ func TestComputeUserMetrics_AuditIncludesInventory(t *testing.T) {
 	if !inv.SSOLinked {
 		t.Error("SSOLinked = false, want true")
 	}
-	if inv.LastActive != "2026-06-05T11:30:00Z" {
-		t.Errorf("LastActive = %q, want %q", inv.LastActive, "2026-06-05T11:30:00Z")
+	if inv.LastActive != "" {
+		t.Errorf("LastActive = %q at audit, want it left out", inv.LastActive)
+	}
+
+	m, _ = computeUserMetrics(members, LevelInternal, nil)
+	if got := m.Inventory[0].LastActive; got != "2026-06-05T11:30:00Z" {
+		t.Errorf("LastActive = %q at internal, want %q", got, "2026-06-05T11:30:00Z")
 	}
 }
 
-func TestComputeUserMetrics_InternalIncludesTeamMemberships(t *testing.T) {
+func TestComputeUserMetrics_AuditIncludesTeamMemberships(t *testing.T) {
 	members := []sentry.Member{
 		{
 			ID: "u1", Email: "jane@acme.com", Name: "Jane",
@@ -135,7 +140,7 @@ func TestComputeUserMetrics_InternalIncludesTeamMemberships(t *testing.T) {
 		},
 	}
 
-	m, _ := computeUserMetrics(members, LevelInternal, teamMemberships)
+	m, _ := computeUserMetrics(members, LevelAudit, teamMemberships)
 
 	if len(m.Inventory) != 2 {
 		t.Fatalf("expected 2 inventory items, got %d", len(m.Inventory))
@@ -148,20 +153,5 @@ func TestComputeUserMetrics_InternalIncludesTeamMemberships(t *testing.T) {
 	}
 	if m.Inventory[1].TeamMemberships == nil || len(m.Inventory[1].TeamMemberships) != 0 {
 		t.Errorf("expected an empty, non-nil team membership list for u2, got %#v", m.Inventory[1].TeamMemberships)
-	}
-}
-
-func TestComputeUserMetrics_AuditOmitsTeamMemberships(t *testing.T) {
-	members := []sentry.Member{
-		{ID: "u1", User: &sentry.MemberUser{IsActive: true}},
-	}
-	teamMemberships := TeamMembershipMap{
-		"u1": {{TeamSlug: "backend", TeamRole: "admin"}},
-	}
-
-	m, _ := computeUserMetrics(members, LevelAudit, teamMemberships)
-
-	if m.Inventory[0].TeamMemberships != nil {
-		t.Errorf("expected nil team memberships at audit level, got %v", m.Inventory[0].TeamMemberships)
 	}
 }

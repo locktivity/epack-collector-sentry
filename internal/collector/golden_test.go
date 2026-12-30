@@ -143,7 +143,7 @@ func TestGolden_AuditLevel(t *testing.T) {
 	requireField(t, users, "inventory")
 	userInv := users["inventory"].([]any)
 	if len(userInv) > 0 {
-		requireAbsent(t, userInv[0].(map[string]any), "team_memberships") // internal only
+		requireField(t, userInv[0].(map[string]any), "team_memberships")
 	}
 
 	teams := requireField(t, m, "teams").(map[string]any)
@@ -151,7 +151,7 @@ func TestGolden_AuditLevel(t *testing.T) {
 	requireField(t, teams, "inventory")
 	teamInv := teams["inventory"].([]any)
 	if len(teamInv) > 0 {
-		requireAbsent(t, teamInv[0].(map[string]any), "members") // internal only
+		requireField(t, teamInv[0].(map[string]any), "members")
 	}
 }
 

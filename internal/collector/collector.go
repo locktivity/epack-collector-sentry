@@ -219,7 +219,7 @@ func (c *Collector) monitoringSummary(monitors []sentry.Monitor, monitorsErr err
 }
 
 // collectPeople writes the members read with membersErr, and reads teams and
-// at internal each team's members. A failed read leaves out what it would
+// each team's members. A failed read leaves out what it would
 // have given.
 func (c *Collector) collectPeople(ctx context.Context, out *Output, diag *Diagnostics, members []sentry.Member, membersErr error) {
 	if membersErr != nil {
@@ -237,11 +237,10 @@ func (c *Collector) collectPeople(ctx context.Context, out *Output, diag *Diagno
 		c.leaveOut(teamsErr, "/teams")
 	}
 
-	internal := c.level.AtLeast(LevelInternal)
 	var teamMembersMap TeamMembersMap
 	rosterErrs := map[string]error{}
 	var firstRosterErr error
-	if internal && teamsErr == nil {
+	if teamsErr == nil {
 		teamMembersMap = make(TeamMembersMap)
 		warned := false
 		for _, team := range teams {
@@ -264,7 +263,7 @@ func (c *Collector) collectPeople(ctx context.Context, out *Output, diag *Diagno
 	// A user's teams come from every team's members, so one team whose
 	// members could not be read leaves every user's teams unknown.
 	var teamMemberships TeamMembershipMap
-	if internal && teamsErr == nil && len(rosterErrs) == 0 {
+	if teamsErr == nil && len(rosterErrs) == 0 {
 		teamMemberships = membershipsByUser(teams, teamMembersMap)
 	}
 
@@ -274,7 +273,7 @@ func (c *Collector) collectPeople(ctx context.Context, out *Output, diag *Diagno
 		if userTrunc != nil {
 			diag.Truncation["users"] = *userTrunc
 		}
-		if internal && teamMemberships == nil {
+		if teamMemberships == nil {
 			for i := range userMetrics.Inventory {
 				pointer := fmt.Sprintf("/users/inventory/%d/team_memberships", i)
 				if teamsErr != nil {
